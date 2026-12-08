@@ -1,0 +1,105 @@
+{
+    "pigments": {
+        "title": "Pigments",
+        "subtitle": "Extract palettes from images, convert color formats, and organize color groups",
+        "menu": {
+            "export": "Export",
+            "exportJson": "Export to JSON",
+            "importJson": "Import from JSON",
+            "instructions": "Instructions",
+            "colorFormat": "Color format"
+        },
+        "canvas": {
+            "zoom": "Zoom",
+            "clear": "Clear",
+            "loadImage": "Load image",
+            "placeholderTitle": "Load an image",
+            "placeholderText1": "Drag and drop an image here, press",
+            "placeholderText2": "to paste, or click the button above."
+        },
+        "picker": {
+            "densityTooltip": "Density adjustment",
+            "eyedropperTooltip": "Pick color from screen",
+            "copyTooltip": "Copy color value",
+            "addColor": "Add color",
+            "invertColor": "Invert color"
+        },
+        "groups": {
+            "newGroupPlaceholder": "Ex: Project primary colors",
+            "createGroup": "Create group",
+            "clearHistory": "Clear history",
+            "defaultGroupName": "My palette",
+            "emptyTitle": "Create your first color group",
+            "emptyMessage": "Use the side panel to create a group or click on an image.",
+            "emptyGroup": "Drag or add colors here",
+            "emptyFilterResults": "No colors match the active filters.",
+            "tagLabel": "Tag"
+        },
+        "card": {
+            "tags": "Tags",
+            "note": "Note",
+            "notePlaceholder": "Add note...",
+            "groupNamePlaceholder": "Group name",
+            "searchPlaceholder": "Search notes...",
+            "save": "Save",
+            "clear": "Clear",
+            "clearSearch": "Clear search",
+            "removeIcon": "Remove icon",
+            "clearFilter": "Clear filter",
+            "noTags": "No tags in this group"
+        },
+        "tooltips": {
+            "dragReorder": "Drag to reorder group",
+            "setActiveGroup": "Set as active group",
+            "editGroupName": "Edit group name",
+            "searchNote": "Search by note",
+            "filterTags": "Filter by tag",
+            "minimizeGroup": "Minimize or expand group",
+            "deleteGroup": "Delete group",
+            "otherFormats": "Switch color format",
+            "deleteColor": "Delete color"
+        },
+        "modals": {
+            "confirm": "Confirm",
+            "cancel": "Cancel",
+            "delete": "Delete",
+            "deleteGroupTitle": "Confirm deletion",
+            "deleteGroupMessage": "Are you sure you want to delete the group \"{name}\"? This action cannot be undone.",
+            "clearHistoryTitle": "Clear entire history",
+            "clearHistoryMessage": "Are you sure you want to delete all groups and colors? This action is permanent."
+        },
+        "toasts": {
+            "colorCopied": "Color {value} copied!",
+            "colorAdded": "Color {value} added!",
+            "colorDuplicate": "This color already exists in the active group.",
+            "exportSuccess": "Project exported successfully!",
+            "exportEmpty": "No colors available to export.",
+            "importSuccess": "Project imported successfully!",
+            "importError": "Invalid or incompatible JSON file.",
+            "allCleared": "History cleared."
+        },
+        "instructions": {
+            "title": "How to use Pigments",
+            "s1Title": "1. Loading your image",
+            "s1Li1": "Click Load image in the canvas top bar to select a file.",
+            "s1Li2": "You can also paste an image (Ctrl+V) or drag and drop it directly onto the canvas.",
+            "s2Title": "2. Navigating the canvas",
+            "s2Li1": "Use the mouse wheel to zoom from 10% up to 10000% with a pixel grid.",
+            "s2Li2": "Click and drag to pan the image freely across the frame.",
+            "s3Title": "3. Picking and adjusting colors",
+            "s3Li1": "Click any pixel on the image to pick and add the color to your active group.",
+            "s3Li2": "Use the side picker to adjust hue, saturation, brightness, alpha, density, or select variations.",
+            "s4Title": "4. Managing groups and cards",
+            "s4Li1": "Drag groups by the side handle to reorder, or drag color cards across different groups.",
+            "s4Li2": "Add notes and tag icons to cards to filter and search quickly inside each group.",
+            "s5Title": "5. Saving and exporting",
+            "s5Li1": "Open the Export menu to save a complete JSON backup or restore a previous file."
+        },
+        "footer": "Space Tools. All rights reserved.",
+        "seo": {
+            "title": "Pigments - Color palette extractor and organizer",
+            "description": "Pick colors from images pixel by pixel, convert between HEX, RGB, HSL, and CMYK, and organize palettes into groups right in your browser.",
+            "ogAlt": "Preview of Space Tools Pigments color palette tool"
+        }
+    }
+}

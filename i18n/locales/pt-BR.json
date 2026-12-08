@@ -1,0 +1,104 @@
+{
+    "pigments": {
+        "title": "Pigments",
+        "subtitle": "Extraia paletas de imagens, converta formatos e organize grupos de cores",
+        "menu": {
+            "export": "Exportar",
+            "exportJson": "Exportar para JSON",
+            "importJson": "Importar de JSON",
+            "instructions": "Instruções",
+            "colorFormat": "Padrão de cores"
+        },
+        "canvas": {
+            "zoom": "Zoom",
+            "clear": "Limpar",
+            "loadImage": "Carregar imagem",
+            "placeholderTitle": "Carregue uma imagem",
+            "placeholderText1": "Arraste e solte uma imagem aqui, pressione",
+            "placeholderText2": "para colar ou clique no botão acima."
+        },
+        "picker": {
+            "densityTooltip": "Ajuste de densidade",
+            "eyedropperTooltip": "Capturar cor da tela",
+            "copyTooltip": "Copiar valor da cor",
+            "addColor": "Adicionar cor",
+            "invertColor": "Inverter cor"
+        },
+        "groups": {
+            "newGroupPlaceholder": "Ex: Cores primárias do projeto",
+            "createGroup": "Criar grupo",
+            "clearHistory": "Limpar histórico",
+            "defaultGroupName": "Minha paleta",
+            "emptyTitle": "Crie seu primeiro grupo de cores",
+            "emptyMessage": "Use o painel ao lado para criar um grupo ou clique na imagem.",
+            "emptyGroup": "Arraste ou adicione cores aqui",
+            "emptyFilterResults": "Nenhuma cor corresponde aos filtros ativos.",
+            "tagLabel": "Tag"
+        },
+        "card": {
+            "tags": "Tags",
+            "note": "Anotar",
+            "notePlaceholder": "Adicionar anotação...",
+            "groupNamePlaceholder": "Nome do grupo",
+            "searchPlaceholder": "Buscar em anotações...",
+            "save": "Salvar",
+            "clear": "Limpar",
+            "clearSearch": "Limpar busca",
+            "removeIcon": "Remover ícone",
+            "clearFilter": "Limpar filtro",
+            "noTags": "Nenhuma tag neste grupo"
+        },
+        "tooltips": {
+            "dragReorder": "Arraste para reordenar o grupo",
+            "setActiveGroup": "Definir como grupo ativo",
+            "editGroupName": "Editar nome do grupo",
+            "searchNote": "Buscar por anotação",
+            "filterTags": "Filtrar por tag",
+            "minimizeGroup": "Minimizar ou expandir grupo",
+            "deleteGroup": "Excluir grupo",
+            "otherFormats": "Alternar formato de cor",
+            "deleteColor": "Excluir cor"
+        },
+        "modals": {
+            "confirm": "Confirmar",
+            "cancel": "Cancelar",
+            "delete": "Excluir",
+            "deleteGroupTitle": "Confirmar exclusão",
+            "deleteGroupMessage": "Tem certeza que deseja excluir o grupo \"{name}\"? Esta ação não pode ser desfeita.",
+            "clearHistoryTitle": "Limpar todo o histórico",
+            "clearHistoryMessage": "Tem certeza que deseja apagar todos os grupos e cores? Esta ação é permanente."
+        },
+        "toasts": {
+            "colorCopied": "Cor {value} copiada!",
+            "colorAdded": "Cor {value} adicionada!",
+            "colorDuplicate": "Esta cor já existe no grupo ativo.",
+            "exportSuccess": "Projeto exportado com sucesso!",
+            "exportEmpty": "Não há cores para exportar.",
+            "importSuccess": "Projeto importado com sucesso!",
+            "importError": "Arquivo JSON inválido ou incompatível.",
+            "allCleared": "Histórico limpo com sucesso."
+        },
+        "instructions": {
+            "title": "Como usar o Pigments",
+            "s1Title": "1. Carregando sua imagem",
+            "s1Li1": "Clique em Carregar imagem na barra superior do canvas para selecionar um arquivo.",
+            "s1Li2": "Você também pode colar uma imagem (Ctrl+V) ou arrastar e soltar diretamente sobre a área.",
+            "s2Title": "2. Navegando no canvas",
+            "s2Li1": "Use a roda do mouse para aplicar zoom de 10% até 10000% com grade de pixels.",
+            "s2Li2": "Clique e arraste para mover a imagem livremente pelo quadro.",
+            "s3Title": "3. Selecionando e ajustando cores",
+            "s3Li1": "Clique em qualquer pixel da imagem para capturar e adicionar a cor ao grupo ativo.",
+            "s3Li2": "Use o seletor lateral para ajustar matiz, saturação, brilho, transparência, densidade ou escolher variações.",
+            "s4Title": "4. Gerenciando grupos e cartões",
+            "s4Li1": "Arraste grupos pela alça lateral para reordenar ou arraste cartões de cores entre grupos diferentes.",
+            "s5Title": "5. Salvando e exportando",
+            "s5Li1": "No menu Exportar, salve um backup completo em JSON ou restaure um arquivo anterior."
+        },
+        "footer": "Space Tools. Todos os direitos reservados.",
+        "seo": {
+            "title": "Pigments - Extrator de paletas e organizador de cores",
+            "description": "Extraia cores de imagens pixel a pixel, converta entre HEX, RGB, HSL e CMYK e organize paletas em grupos direto no navegador.",
+            "ogAlt": "Prévia da ferramenta Pigments da Space Tools"
+        }
+    }
+}
