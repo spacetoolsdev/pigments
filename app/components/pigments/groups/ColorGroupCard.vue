@@ -53,7 +53,7 @@ const onGroupDragStart = (event: DragEvent) => {
             class="flex flex-wrap justify-center gap-4 p-5">
             <div v-if="group.colors.length === 0"
                 class="w-full flex flex-col items-center justify-center py-8 text-app-text-secondary/60 border-2 border-dashed border-app-border rounded-xl pointer-events-none select-none">
-                <Icon name="material-symbols-light:format-color-fill-rounded" class="text-3xl mb-2" />
+                <Icon name="material-symbols:format-color-fill-rounded" class="text-3xl mb-2" />
                 <span class="text-xs font-semibold">
                     {{ $t('pigments.groups.emptyGroup') }}
                 </span>

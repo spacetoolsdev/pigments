@@ -64,13 +64,13 @@ const onUpdateAlpha = (a: number) => {
         <div class="flex w-full gap-2.5 pt-1">
             <button type="button" @click="addColorToActiveGroup()"
                 class="flex-1 py-2 px-3 text-xs font-bold bg-pigments-brand hover:bg-pigments-brand-hover text-white rounded-lg cursor-pointer transition-colors flex justify-center items-center gap-1.5">
-                <Icon name="material-symbols-light:add-rounded" class="text-lg" />
+                <Icon name="material-symbols:add-rounded" class="text-lg" />
                 <span>{{ $t('pigments.picker.addColor') }}</span>
             </button>
 
             <button type="button" @click="invertCurrentColor"
                 class="flex-1 py-2 px-3 text-xs font-bold bg-app-bg hover:bg-app-bg/70 border border-app-border text-app-text rounded-lg cursor-pointer transition-colors flex justify-center items-center gap-1.5">
-                <Icon name="material-symbols-light:invert-colors-rounded" class="text-lg" />
+                <Icon name="material-symbols:invert-colors-rounded" class="text-lg" />
                 <span>{{ $t('pigments.picker.invertColor') }}</span>
             </button>
         </div>

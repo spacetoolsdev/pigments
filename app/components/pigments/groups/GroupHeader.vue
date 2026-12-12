@@ -69,7 +69,7 @@ useClickOutside(headerRef, () => {
             <button type="button" @mousedown="emit('setCanDrag', true)" @mouseup="emit('setCanDrag', false)"
                 :title="$t('pigments.tooltips.dragReorder')"
                 class="text-app-text-secondary hover:text-app-text cursor-grab active:cursor-grabbing flex items-center">
-                <Icon name="material-symbols-light:drag-indicator-rounded" class="text-xl" />
+                <Icon name="material-symbols:drag-indicator-rounded" class="text-xl" />
             </button>
 
             <button type="button" @click="setActiveGroup(group.id)" :title="$t('pigments.tooltips.setActiveGroup')"
@@ -78,7 +78,7 @@ useClickOutside(headerRef, () => {
                     isActive ? 'text-pigments-brand' : 'text-app-text-secondary hover:text-app-text'
                 ]">
                 <Icon
-                    :name="isActive ? 'material-symbols-light:check-box-outline-rounded' : 'material-symbols-light:check-box-outline-blank-rounded'"
+                    :name="isActive ? 'material-symbols:check-box-rounded' : 'material-symbols:check-box-outline-blank-rounded'"
                     class="text-xl" />
             </button>
 
@@ -94,7 +94,7 @@ useClickOutside(headerRef, () => {
                     'w-8 h-8 rounded-lg flex items-center justify-center hover:bg-app-bg transition-colors cursor-pointer',
                     activeSearchTerm ? 'text-pigments-brand' : 'text-app-text-secondary hover:text-pigments-brand'
                 ]">
-                <Icon name="material-symbols-light:search-rounded" class="text-lg" />
+                <Icon name="material-symbols:search-rounded" class="text-lg" />
             </button>
 
             <button type="button" @click.stop="togglePopover('filter')" :title="$t('pigments.tooltips.filterTags')"
@@ -102,19 +102,19 @@ useClickOutside(headerRef, () => {
                     'w-8 h-8 rounded-lg flex items-center justify-center hover:bg-app-bg transition-colors cursor-pointer',
                     activeFilterIcon ? 'text-pigments-brand' : 'text-app-text-secondary hover:text-pigments-brand'
                 ]">
-                <Icon name="material-symbols-light:filter-alt-outline-rounded" class="text-lg" />
+                <Icon name="material-symbols:filter-alt-rounded" class="text-lg" />
             </button>
 
             <button type="button" @click="toggleGroupMinimize(group.id)" :title="$t('pigments.tooltips.minimizeGroup')"
                 class="w-8 h-8 rounded-lg flex items-center justify-center text-app-text-secondary hover:text-app-text hover:bg-app-bg transition-colors cursor-pointer">
                 <Icon
-                    :name="isMinimized ? 'material-symbols-light:keyboard-arrow-down-rounded' : 'material-symbols-light:keyboard-arrow-up-rounded'"
+                    :name="isMinimized ? 'material-symbols:keyboard-arrow-down-rounded' : 'material-symbols:keyboard-arrow-up-rounded'"
                     class="text-xl" />
             </button>
 
             <button type="button" @click="deleteGroup(group.id)" :title="$t('pigments.tooltips.deleteGroup')"
                 class="w-8 h-8 rounded-lg flex items-center justify-center text-app-text-secondary hover:text-red-400 hover:bg-app-bg transition-colors cursor-pointer">
-                <Icon name="material-symbols-light:delete-outline-rounded" class="text-lg" />
+                <Icon name="material-symbols:delete-rounded" class="text-lg" />
             </button>
         </div>
 

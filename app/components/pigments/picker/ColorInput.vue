@@ -65,7 +65,7 @@ onMounted(() => {
                 <button v-if="supportsEyeDropper" type="button" @click="openScreenEyeDropper"
                     :title="$t('pigments.picker.eyedropperTooltip')"
                     class="absolute left-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-md flex items-center justify-center text-app-text-secondary hover:text-pigments-brand hover:bg-app-card transition-colors cursor-pointer">
-                    <Icon name="material-symbols-light:colorize-rounded" class="text-base" />
+                    <Icon name="material-symbols:colorize-rounded" class="text-base" />
                 </button>
 
                 <input v-model="manualInput" type="text" @focus="isInputFocused = true" @blur="commitManualColor"
@@ -75,7 +75,7 @@ onMounted(() => {
                 <button type="button" @click="handleCopyCurrent" :title="$t('pigments.picker.copyTooltip')"
                     class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-md flex items-center justify-center text-app-text-secondary hover:text-pigments-brand hover:bg-app-card transition-colors cursor-pointer">
                     <Icon
-                        :name="copied ? 'material-symbols-light:check-rounded' : 'material-symbols-light:content-copy-outline-rounded'"
+                        :name="copied ? 'material-symbols:check-rounded' : 'material-symbols:content-copy-rounded'"
                         :class="['text-base', copied ? 'text-pigments-brand' : '']" />
                 </button>
             </div>

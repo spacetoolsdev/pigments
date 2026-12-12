@@ -16,13 +16,13 @@ const handleCreateGroup = () => {
 
         <button type="button" @click="handleCreateGroup"
             class="w-full py-2 px-4 text-xs font-bold bg-pigments-brand hover:bg-pigments-brand-hover text-white rounded-lg cursor-pointer transition-colors flex justify-center items-center gap-1.5">
-            <Icon name="material-symbols-light:create-new-folder-outline-rounded" class="text-lg" />
+            <Icon name="material-symbols:create-new-folder-rounded" class="text-lg" />
             <span>{{ $t('pigments.groups.createGroup') }}</span>
         </button>
 
         <button type="button" @click="clearAllHistory"
             class="w-full bg-app-bg border border-app-border text-app-text-secondary hover:text-red-400 hover:border-red-400/50 py-2 rounded-lg font-semibold text-xs transition-colors cursor-pointer flex justify-center items-center gap-1.5">
-            <Icon name="material-symbols-light:delete-sweep-outline-rounded" class="text-lg" />
+            <Icon name="material-symbols:delete-sweep-rounded" class="text-lg" />
             <span>{{ $t('pigments.groups.clearHistory') }}</span>
         </button>
     </div>

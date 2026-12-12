@@ -17,12 +17,12 @@ const { colorFormat, setColorFormat } = usePigments()
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button type="button" @click="emit('exportJson')"
                     class="flex items-center gap-2 px-3 py-2 rounded-lg border border-app-border bg-app-bg text-xs font-medium text-app-text hover:border-pigments-brand transition-colors cursor-pointer">
-                    <Icon name="material-symbols-light:download-rounded" class="text-lg text-app-text-secondary" />
+                    <Icon name="material-symbols:sim-card-download-rounded" class="text-lg text-app-text-secondary" />
                     <span>{{ $t('pigments.menu.exportJson') }}</span>
                 </button>
                 <button type="button" @click="emit('importJson')"
                     class="flex items-center gap-2 px-3 py-2 rounded-lg border border-app-border bg-app-bg text-xs font-medium text-app-text hover:border-pigments-brand transition-colors cursor-pointer">
-                    <Icon name="material-symbols-light:upload-rounded" class="text-lg text-app-text-secondary" />
+                    <Icon name="material-symbols:upload-file-rounded" class="text-lg text-app-text-secondary" />
                     <span>{{ $t('pigments.menu.importJson') }}</span>
                 </button>
             </div>
@@ -46,7 +46,7 @@ const { colorFormat, setColorFormat } = usePigments()
 
         <button type="button" @click="emit('openInstructions')"
             class="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border border-app-border bg-app-bg text-xs font-semibold text-app-text hover:border-pigments-brand transition-colors cursor-pointer">
-            <Icon name="material-symbols-light:info-outline-rounded" class="text-lg" />
+            <Icon name="material-symbols:info-rounded" class="text-lg" />
             <span>{{ $t('pigments.menu.instructions') }}</span>
         </button>
     </div>

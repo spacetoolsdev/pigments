@@ -21,7 +21,7 @@ const closeModal = () => {
         <button type="button" @click="closeModal"
             class="absolute top-4 right-4 h-8 w-8 rounded-lg flex items-center justify-center text-app-text-secondary hover:text-app-text hover:bg-app-bg transition-colors cursor-pointer"
             aria-label="Fechar instruções">
-            <Icon name="material-symbols-light:close-rounded" class="text-xl" />
+            <Icon name="material-symbols:close-rounded" class="text-xl" />
         </button>
 
         <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-5">

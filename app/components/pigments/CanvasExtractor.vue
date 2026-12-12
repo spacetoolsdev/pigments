@@ -29,13 +29,13 @@ const {
             <div class="flex items-center gap-2.5">
                 <button v-if="hasImage" type="button" @click="clearCanvas"
                     class="inline-flex items-center gap-1.5 bg-app-bg border border-app-border text-app-text-secondary hover:text-red-400 hover:border-red-400/50 px-3 py-1.5 rounded-lg font-semibold text-xs transition-colors cursor-pointer">
-                    <Icon name="material-symbols-light:close-rounded" class="text-base" />
+                    <Icon name="material-symbols:close-rounded" class="text-base" />
                     <span>{{ $t('pigments.canvas.clear') }}</span>
                 </button>
 
                 <label
                     class="inline-flex items-center gap-1.5 bg-pigments-brand hover:bg-pigments-brand-hover text-white px-3.5 py-1.5 rounded-lg cursor-pointer font-semibold text-xs transition-colors select-none">
-                    <Icon name="material-symbols-light:add-photo-alternate-outline-rounded" class="text-base" />
+                    <Icon name="material-symbols:add-photo-alternate-rounded" class="text-base" />
                     <span>{{ $t('pigments.canvas.loadImage') }}</span>
                     <input ref="fileInputRef" type="file" accept="image/*" class="hidden" @change="onFileChange" />
                 </label>
@@ -53,7 +53,7 @@ const {
                     class="w-full max-w-md p-8 sm:p-10 border-2 border-dashed border-app-border rounded-2xl bg-app-card/80 flex flex-col items-center gap-4">
                     <div
                         class="w-14 h-14 rounded-full bg-app-bg border border-app-border flex items-center justify-center text-pigments-brand">
-                        <Icon name="material-symbols-light:image-outline-rounded" class="text-3xl" />
+                        <Icon name="material-symbols:image-rounded" class="text-3xl" />
                     </div>
                     <div>
                         <h2 class="text-base sm:text-lg font-bold text-app-text mb-1.5">

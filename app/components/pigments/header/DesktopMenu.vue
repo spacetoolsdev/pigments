@@ -48,9 +48,9 @@ useClickOutside(menuRef, () => {
                     ? 'border-pigments-brand text-pigments-brand bg-app-card'
                     : 'border-app-border bg-app-bg hover:bg-app-card text-app-text'
             ]">
-                <Icon name="material-symbols-light:folder-open-outline-rounded" class="text-lg shrink-0" />
+                <Icon name="material-symbols:folder-open-rounded" class="text-lg shrink-0" />
                 <span>{{ $t('pigments.menu.export') }}</span>
-                <Icon name="material-symbols-light:keyboard-arrow-down-rounded"
+                <Icon name="material-symbols:keyboard-arrow-down-rounded"
                     :class="['text-base transition-transform duration-200', activeMenu === 'export' ? 'rotate-180' : '']" />
             </button>
 
@@ -61,13 +61,13 @@ useClickOutside(menuRef, () => {
                     class="absolute right-0 mt-1.5 w-52 origin-top-right rounded-lg border border-app-border bg-app-card p-1.5 shadow-lg z-50">
                     <button type="button" @click="handleExportJson"
                         class="w-full flex items-center gap-2 px-2.5 py-2 text-xs font-medium rounded-md text-app-text hover:bg-app-bg transition-colors cursor-pointer text-left">
-                        <Icon name="material-symbols-light:download-rounded"
+                        <Icon name="material-symbols:sim-card-download-rounded"
                             class="text-lg text-app-text-secondary shrink-0" />
                         <span>{{ $t('pigments.menu.exportJson') }}</span>
                     </button>
                     <button type="button" @click="handleImportJson"
                         class="w-full flex items-center gap-2 px-2.5 py-2 text-xs font-medium rounded-md text-app-text hover:bg-app-bg transition-colors cursor-pointer text-left">
-                        <Icon name="material-symbols-light:upload-rounded"
+                        <Icon name="material-symbols:upload-file-rounded"
                             class="text-lg text-app-text-secondary shrink-0" />
                         <span>{{ $t('pigments.menu.importJson') }}</span>
                     </button>
@@ -82,9 +82,9 @@ useClickOutside(menuRef, () => {
                     ? 'border-pigments-brand text-pigments-brand bg-app-card'
                     : 'border-app-border bg-app-bg hover:bg-app-card text-app-text'
             ]">
-                <Icon name="material-symbols-light:palette-outline-rounded" class="text-lg shrink-0" />
+                <Icon name="material-symbols:palette-rounded" class="text-lg shrink-0" />
                 <span>{{ colorFormat }}</span>
-                <Icon name="material-symbols-light:keyboard-arrow-down-rounded"
+                <Icon name="material-symbols:keyboard-arrow-down-rounded"
                     :class="['text-base transition-transform duration-200', activeMenu === 'format' ? 'rotate-180' : '']" />
             </button>
 
@@ -106,7 +106,7 @@ useClickOutside(menuRef, () => {
                                     : 'text-app-text hover:bg-app-bg'
                             ]">
                             <span>{{ fmt }}</span>
-                            <Icon v-if="colorFormat === fmt" name="material-symbols-light:check-rounded"
+                            <Icon v-if="colorFormat === fmt" name="material-symbols:check-rounded"
                                 class="text-base" />
                         </button>
                     </div>
@@ -116,7 +116,7 @@ useClickOutside(menuRef, () => {
 
         <button type="button" @click="handleOpenInstructions"
             class="inline-flex h-9 items-center gap-1.5 px-3 rounded-md border border-app-border bg-app-bg hover:bg-app-card text-xs font-semibold text-app-text transition-colors cursor-pointer select-none">
-            <Icon name="material-symbols-light:info-outline-rounded" class="text-lg shrink-0" />
+            <Icon name="material-symbols:info-rounded" class="text-lg shrink-0" />
             <span>{{ $t('pigments.menu.instructions') }}</span>
         </button>
 

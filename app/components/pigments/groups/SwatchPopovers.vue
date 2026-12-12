@@ -1,17 +1,17 @@
 <script lang="ts">
 const TAG_ICONS = [
-    'material-symbols-light:star-outline-rounded',
-    'material-symbols-light:favorite-outline-rounded',
-    'material-symbols-light:thumb-up-outline-rounded',
-    'material-symbols-light:check-circle-outline-rounded',
-    'material-symbols-light:notifications-outline-rounded',
-    'material-symbols-light:redeem-outline-rounded',
-    'material-symbols-light:diamond-outline-rounded',
-    'material-symbols-light:palette-outline-rounded',
-    'material-symbols-light:flag-outline-rounded',
-    'material-symbols-light:bookmark-outline-rounded',
-    'material-symbols-light:sunny-outline-rounded',
-    'material-symbols-light:moon-stars-outline-rounded'
+    'material-symbols:star-rounded',
+    'material-symbols:favorite-rounded',
+    'material-symbols:thumb-up-rounded',
+    'material-symbols:check-circle-rounded',
+    'material-symbols:notifications-rounded',
+    'material-symbols:redeem-rounded',
+    'material-symbols:diamond-rounded',
+    'material-symbols:palette-rounded',
+    'material-symbols:flag-rounded',
+    'material-symbols:bookmark-rounded',
+    'material-symbols:sunny-rounded',
+    'material-symbols:moon-stars-rounded'
 ] as const
 </script>
 
