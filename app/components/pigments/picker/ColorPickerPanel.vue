@@ -61,18 +61,15 @@ const onUpdateAlpha = (a: number) => {
 
         <PigmentsPickerColorInput />
 
-        <div class="flex w-full gap-2.5 pt-1">
-            <button type="button" @click="addColorToActiveGroup()"
-                class="flex-1 py-2 px-3 text-xs font-bold bg-pigments-brand hover:bg-pigments-brand-hover text-white rounded-lg cursor-pointer transition-colors flex justify-center items-center gap-1.5">
-                <Icon name="material-symbols:add-rounded" class="text-lg" />
+        <div class="flex w-full gap-2 pt-1">
+            <PigmentsUiBaseButton class="flex-1" icon="material-symbols:add-rounded" @click="addColorToActiveGroup()">
                 <span>{{ $t('pigments.picker.addColor') }}</span>
-            </button>
+            </PigmentsUiBaseButton>
 
-            <button type="button" @click="invertCurrentColor"
-                class="flex-1 py-2 px-3 text-xs font-bold bg-app-bg hover:bg-app-bg/70 border border-app-border text-app-text rounded-lg cursor-pointer transition-colors flex justify-center items-center gap-1.5">
-                <Icon name="material-symbols:invert-colors-rounded" class="text-lg" />
+            <PigmentsUiBaseButton class="flex-1" icon="material-symbols:invert-colors-rounded"
+                @click="invertCurrentColor">
                 <span>{{ $t('pigments.picker.invertColor') }}</span>
-            </button>
+            </PigmentsUiBaseButton>
         </div>
     </div>
 </template>

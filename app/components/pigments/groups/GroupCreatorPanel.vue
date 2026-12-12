@@ -14,16 +14,12 @@ const handleCreateGroup = () => {
             :placeholder="$t('pigments.groups.newGroupPlaceholder')"
             class="w-full px-3 py-2.5 border border-app-border rounded-lg text-xs bg-app-bg text-app-text focus:outline-none focus:border-pigments-brand transition-colors" />
 
-        <button type="button" @click="handleCreateGroup"
-            class="w-full py-2 px-4 text-xs font-bold bg-pigments-brand hover:bg-pigments-brand-hover text-white rounded-lg cursor-pointer transition-colors flex justify-center items-center gap-1.5">
-            <Icon name="material-symbols:create-new-folder-rounded" class="text-lg" />
+        <PigmentsUiBaseButton block icon="material-symbols:create-new-folder-rounded" @click="handleCreateGroup">
             <span>{{ $t('pigments.groups.createGroup') }}</span>
-        </button>
+        </PigmentsUiBaseButton>
 
-        <button type="button" @click="clearAllHistory"
-            class="w-full bg-app-bg border border-app-border text-app-text-secondary hover:text-red-400 hover:border-red-400/50 py-2 rounded-lg font-semibold text-xs transition-colors cursor-pointer flex justify-center items-center gap-1.5">
-            <Icon name="material-symbols:delete-sweep-rounded" class="text-lg" />
+        <PigmentsUiBaseButton block icon="material-symbols:delete-sweep-rounded" @click="clearAllHistory">
             <span>{{ $t('pigments.groups.clearHistory') }}</span>
-        </button>
+        </PigmentsUiBaseButton>
     </div>
 </template>

@@ -88,34 +88,22 @@ useClickOutside(headerRef, () => {
             </button>
         </div>
 
-        <div class="flex items-center gap-1 shrink-0">
-            <button type="button" @click.stop="togglePopover('search')" :title="$t('pigments.tooltips.searchNote')"
-                :class="[
-                    'w-8 h-8 rounded-lg flex items-center justify-center hover:bg-app-bg transition-colors cursor-pointer',
-                    activeSearchTerm ? 'text-pigments-brand' : 'text-app-text-secondary hover:text-pigments-brand'
-                ]">
-                <Icon name="material-symbols:search-rounded" class="text-lg" />
-            </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+            <PigmentsUiBaseButton size="icon-sm" icon="material-symbols:search-rounded"
+                :active="Boolean(activeSearchTerm)" :title="$t('pigments.tooltips.searchNote')"
+                @click.stop="togglePopover('search')" />
 
-            <button type="button" @click.stop="togglePopover('filter')" :title="$t('pigments.tooltips.filterTags')"
-                :class="[
-                    'w-8 h-8 rounded-lg flex items-center justify-center hover:bg-app-bg transition-colors cursor-pointer',
-                    activeFilterIcon ? 'text-pigments-brand' : 'text-app-text-secondary hover:text-pigments-brand'
-                ]">
-                <Icon name="material-symbols:filter-alt-rounded" class="text-lg" />
-            </button>
+            <PigmentsUiBaseButton size="icon-sm" icon="material-symbols:filter-alt-rounded"
+                :active="Boolean(activeFilterIcon)" :title="$t('pigments.tooltips.filterTags')"
+                @click.stop="togglePopover('filter')" />
 
-            <button type="button" @click="toggleGroupMinimize(group.id)" :title="$t('pigments.tooltips.minimizeGroup')"
-                class="w-8 h-8 rounded-lg flex items-center justify-center text-app-text-secondary hover:text-app-text hover:bg-app-bg transition-colors cursor-pointer">
-                <Icon
-                    :name="isMinimized ? 'material-symbols:keyboard-arrow-down-rounded' : 'material-symbols:keyboard-arrow-up-rounded'"
-                    class="text-xl" />
-            </button>
+            <PigmentsUiBaseButton size="icon-sm"
+                :icon="isMinimized ? 'material-symbols:keyboard-arrow-down-rounded' : 'material-symbols:keyboard-arrow-up-rounded'"
+                icon-class="text-xl" :title="$t('pigments.tooltips.minimizeGroup')"
+                @click="toggleGroupMinimize(group.id)" />
 
-            <button type="button" @click="deleteGroup(group.id)" :title="$t('pigments.tooltips.deleteGroup')"
-                class="w-8 h-8 rounded-lg flex items-center justify-center text-app-text-secondary hover:text-red-400 hover:bg-app-bg transition-colors cursor-pointer">
-                <Icon name="material-symbols:delete-rounded" class="text-lg" />
-            </button>
+            <PigmentsUiBaseButton size="icon-sm" icon="material-symbols:delete-rounded"
+                :title="$t('pigments.tooltips.deleteGroup')" @click="deleteGroup(group.id)" />
         </div>
 
         <div v-if="activePopover === 'rename'" @click.stop
@@ -123,10 +111,9 @@ useClickOutside(headerRef, () => {
             <input v-model="renameDraft" type="text" @keydown.enter.prevent="saveRename"
                 :placeholder="$t('pigments.card.groupNamePlaceholder')"
                 class="w-full bg-app-bg border border-app-border text-app-text text-xs p-2 rounded focus:outline-none focus:border-pigments-brand" />
-            <button type="button" @click="saveRename"
-                class="w-full bg-pigments-brand hover:bg-pigments-brand-hover text-white text-xs font-semibold py-1.5 rounded transition-colors cursor-pointer">
+            <PigmentsUiBaseButton size="sm" block @click="saveRename">
                 {{ $t('pigments.card.save') }}
-            </button>
+            </PigmentsUiBaseButton>
         </div>
 
         <div v-if="activePopover === 'search'" @click.stop
@@ -135,14 +122,12 @@ useClickOutside(headerRef, () => {
                 :placeholder="$t('pigments.card.searchPlaceholder')"
                 class="w-full bg-app-bg border border-app-border text-app-text text-xs p-2 rounded focus:outline-none focus:border-pigments-brand" />
             <div class="flex gap-2">
-                <button type="button" @click="applySearch('')"
-                    class="flex-1 bg-app-bg text-app-text-secondary hover:text-red-400 text-xs py-1.5 rounded border border-app-border transition-colors cursor-pointer">
+                <PigmentsUiBaseButton size="sm" class="flex-1" @click="applySearch('')">
                     {{ $t('pigments.card.clearSearch') }}
-                </button>
-                <button type="button" @click="applySearch()"
-                    class="flex-1 bg-pigments-brand hover:bg-pigments-brand-hover text-white text-xs font-semibold py-1.5 rounded transition-colors cursor-pointer">
+                </PigmentsUiBaseButton>
+                <PigmentsUiBaseButton size="sm" class="flex-1" @click="applySearch()">
                     {{ $t('pigments.card.save') }}
-                </button>
+                </PigmentsUiBaseButton>
             </div>
         </div>
 
@@ -163,10 +148,9 @@ useClickOutside(headerRef, () => {
                         <Icon :name="iconName" class="text-lg" />
                     </button>
                 </div>
-                <button type="button" @click="applyFilter('')"
-                    class="w-full bg-app-bg text-app-text-secondary hover:text-red-400 text-xs py-1.5 rounded border border-app-border transition-colors cursor-pointer">
+                <PigmentsUiBaseButton size="sm" block @click="applyFilter('')">
                     {{ $t('pigments.card.clearFilter') }}
-                </button>
+                </PigmentsUiBaseButton>
             </template>
         </div>
     </div>

@@ -15,16 +15,13 @@ const { colorFormat, setColorFormat } = usePigments()
                 {{ $t('pigments.menu.export') }}
             </span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <button type="button" @click="emit('exportJson')"
-                    class="flex items-center gap-2 px-3 py-2 rounded-lg border border-app-border bg-app-bg text-xs font-medium text-app-text hover:border-pigments-brand transition-colors cursor-pointer">
-                    <Icon name="material-symbols:sim-card-download-rounded" class="text-lg text-app-text-secondary" />
+                <PigmentsUiBaseButton block icon="material-symbols:sim-card-download-rounded"
+                    @click="emit('exportJson')">
                     <span>{{ $t('pigments.menu.exportJson') }}</span>
-                </button>
-                <button type="button" @click="emit('importJson')"
-                    class="flex items-center gap-2 px-3 py-2 rounded-lg border border-app-border bg-app-bg text-xs font-medium text-app-text hover:border-pigments-brand transition-colors cursor-pointer">
-                    <Icon name="material-symbols:upload-file-rounded" class="text-lg text-app-text-secondary" />
+                </PigmentsUiBaseButton>
+                <PigmentsUiBaseButton block icon="material-symbols:upload-file-rounded" @click="emit('importJson')">
                     <span>{{ $t('pigments.menu.importJson') }}</span>
-                </button>
+                </PigmentsUiBaseButton>
             </div>
         </div>
 
@@ -33,21 +30,15 @@ const { colorFormat, setColorFormat } = usePigments()
                 {{ $t('pigments.menu.colorFormat') }}
             </span>
             <div class="grid grid-cols-4 gap-2">
-                <button v-for="fmt in COLOR_FORMATS" :key="fmt" type="button" @click="setColorFormat(fmt)" :class="[
-                    'py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer',
-                    colorFormat === fmt
-                        ? 'bg-pigments-brand border-pigments-brand text-white'
-                        : 'bg-app-bg border-app-border text-app-text'
-                ]">
+                <PigmentsUiBaseButton v-for="fmt in COLOR_FORMATS" :key="fmt" size="sm" block
+                    :active="colorFormat === fmt" @click="setColorFormat(fmt)">
                     {{ fmt }}
-                </button>
+                </PigmentsUiBaseButton>
             </div>
         </div>
 
-        <button type="button" @click="emit('openInstructions')"
-            class="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border border-app-border bg-app-bg text-xs font-semibold text-app-text hover:border-pigments-brand transition-colors cursor-pointer">
-            <Icon name="material-symbols:info-rounded" class="text-lg" />
+        <PigmentsUiBaseButton block icon="material-symbols:info-rounded" @click="emit('openInstructions')">
             <span>{{ $t('pigments.menu.instructions') }}</span>
-        </button>
+        </PigmentsUiBaseButton>
     </div>
 </template>

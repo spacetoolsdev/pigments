@@ -69,11 +69,10 @@ useClickOutside(cardRef, () => {
         @drop.stop="emit('dropOnCard', { groupId, index })"
         class="w-40 rounded-lg flex flex-col relative group/card border border-app-border bg-app-card transition-transform hover:-translate-y-0.5">
         <div @click="handleCopySwatch"
-            class="h-24 w-full relative cursor-pointer rounded-t-lg overflow-hidden bg-pigments-checkerboard">
+            class="h-20 w-full relative cursor-pointer rounded-t-lg overflow-hidden bg-pigments-checkerboard">
             <div class="w-full h-full flex items-center justify-center"
                 :style="{ backgroundColor: color.hex, color: contrastColor }">
-                <Icon
-                    :name="copied ? 'material-symbols:check-rounded' : 'material-symbols:content-copy-rounded'"
+                <Icon :name="copied ? 'material-symbols:check-rounded' : 'material-symbols:content-copy-rounded'"
                     :class="[
                         'text-2xl transition-opacity duration-200',
                         copied ? 'opacity-100 scale-110' : 'opacity-0 group-hover/card:opacity-100'
@@ -104,8 +103,7 @@ useClickOutside(cardRef, () => {
 
             <div v-if="color.note" :title="color.note"
                 class="text-[10px] bg-app-bg px-2 py-1 rounded border border-app-border truncate text-app-text-secondary flex items-center gap-1">
-                <Icon name="material-symbols:comment-rounded"
-                    class="text-xs text-pigments-brand shrink-0" />
+                <Icon name="material-symbols:comment-rounded" class="text-xs text-pigments-brand shrink-0" />
                 <span class="truncate">{{ color.note }}</span>
             </div>
 
@@ -116,17 +114,15 @@ useClickOutside(cardRef, () => {
             </div>
 
             <div class="flex gap-1.5 mt-0.5">
-                <button type="button" @click.stop="togglePopover('tag')"
-                    class="flex-1 flex items-center justify-center gap-1 bg-app-bg border border-app-border hover:bg-pigments-brand hover:border-pigments-brand text-[10px] font-semibold py-1.5 rounded text-app-text-secondary hover:text-white transition-colors cursor-pointer">
-                    <Icon name="material-symbols:label-rounded" class="text-sm" />
+                <PigmentsUiBaseButton size="sm" class="flex-1 px-1.5" icon="material-symbols:label-rounded"
+                    :active="activePopover === 'tag'" @click.stop="togglePopover('tag')">
                     <span>{{ $t('pigments.card.tags') }}</span>
-                </button>
+                </PigmentsUiBaseButton>
 
-                <button type="button" @click.stop="togglePopover('note')"
-                    class="flex-1 flex items-center justify-center gap-1 bg-app-bg border border-app-border hover:bg-pigments-brand hover:border-pigments-brand text-[10px] font-semibold py-1.5 rounded text-app-text-secondary hover:text-white transition-colors cursor-pointer">
-                    <Icon name="material-symbols:edit-rounded" class="text-sm" />
+                <PigmentsUiBaseButton size="sm" class="flex-1 px-1.5" icon="material-symbols:edit-rounded"
+                    :active="activePopover === 'note'" @click.stop="togglePopover('note')">
                     <span>{{ $t('pigments.card.note') }}</span>
-                </button>
+                </PigmentsUiBaseButton>
             </div>
         </div>
 

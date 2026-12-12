@@ -26,19 +26,15 @@ const {
                 {{ $t('pigments.canvas.zoom') }}: {{ zoomPercentage }}
             </span>
 
-            <div class="flex items-center gap-2.5">
-                <button v-if="hasImage" type="button" @click="clearCanvas"
-                    class="inline-flex items-center gap-1.5 bg-app-bg border border-app-border text-app-text-secondary hover:text-red-400 hover:border-red-400/50 px-3 py-1.5 rounded-lg font-semibold text-xs transition-colors cursor-pointer">
-                    <Icon name="material-symbols:close-rounded" class="text-base" />
+            <div class="flex items-center gap-2">
+                <PigmentsUiBaseButton v-if="hasImage" size="sm" icon="material-symbols:close-rounded" @click="clearCanvas">
                     <span>{{ $t('pigments.canvas.clear') }}</span>
-                </button>
+                </PigmentsUiBaseButton>
 
-                <label
-                    class="inline-flex items-center gap-1.5 bg-pigments-brand hover:bg-pigments-brand-hover text-white px-3.5 py-1.5 rounded-lg cursor-pointer font-semibold text-xs transition-colors select-none">
-                    <Icon name="material-symbols:add-photo-alternate-rounded" class="text-base" />
+                <PigmentsUiBaseButton as="label" size="sm" icon="material-symbols:add-photo-alternate-rounded">
                     <span>{{ $t('pigments.canvas.loadImage') }}</span>
                     <input ref="fileInputRef" type="file" accept="image/*" class="hidden" @change="onFileChange" />
-                </label>
+                </PigmentsUiBaseButton>
             </div>
         </div>
 

@@ -18,11 +18,8 @@ const closeModal = () => {
 
 <template>
     <PigmentsUiBaseModal :open="isInstructionsOpen" panel-class="max-w-xl p-6 sm:p-8" @close="closeModal">
-        <button type="button" @click="closeModal"
-            class="absolute top-4 right-4 h-8 w-8 rounded-lg flex items-center justify-center text-app-text-secondary hover:text-app-text hover:bg-app-bg transition-colors cursor-pointer"
-            aria-label="Fechar instruções">
-            <Icon name="material-symbols:close-rounded" class="text-xl" />
-        </button>
+        <PigmentsUiBaseButton size="icon-sm" icon="material-symbols:close-rounded" icon-class="text-xl"
+            class="absolute top-4 right-4" aria-label="Fechar instruções" @click="closeModal" />
 
         <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-5">
             {{ $t('pigments.instructions.title') }}

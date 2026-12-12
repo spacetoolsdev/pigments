@@ -54,13 +54,13 @@ const openInstructions = () => {
                 <PigmentsCommonHomeButton />
                 <PigmentsCommonGithubButton />
 
-                <button type="button" @click="isMobileDrawerOpen = !isMobileDrawerOpen"
-                    class="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-md border border-app-border bg-app-bg hover:bg-app-card text-app-text transition-colors cursor-pointer"
-                    aria-label="Abrir menu da ferramenta">
-                    <Icon
-                        :name="isMobileDrawerOpen ? 'material-symbols:close-rounded' : 'material-symbols:menu-rounded'"
-                        class="text-xl" />
-                </button>
+                <PigmentsUiBaseButton
+                    size="icon"
+                    class="lg:hidden"
+                    :icon="isMobileDrawerOpen ? 'material-symbols:close-rounded' : 'material-symbols:menu-rounded'"
+                    aria-label="Abrir menu da ferramenta"
+                    @click="isMobileDrawerOpen = !isMobileDrawerOpen"
+                />
             </div>
         </div>
 

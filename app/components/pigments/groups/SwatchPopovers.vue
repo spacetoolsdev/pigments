@@ -46,14 +46,12 @@ watch(
             :placeholder="$t('pigments.card.notePlaceholder')"
             class="w-full bg-app-bg border border-app-border text-app-text text-xs p-2 rounded focus:outline-none focus:border-pigments-brand" />
         <div class="flex gap-2">
-            <button type="button" @click="emit('saveNote', '')"
-                class="flex-1 bg-app-bg text-app-text-secondary hover:text-red-400 text-xs py-1.5 rounded border border-app-border transition-colors cursor-pointer">
+            <PigmentsUiBaseButton size="sm" class="flex-1" @click="emit('saveNote', '')">
                 {{ $t('pigments.card.clear') }}
-            </button>
-            <button type="button" @click="emit('saveNote', draftNote)"
-                class="flex-1 bg-pigments-brand hover:bg-pigments-brand-hover text-white text-xs font-semibold py-1.5 rounded transition-colors cursor-pointer">
+            </PigmentsUiBaseButton>
+            <PigmentsUiBaseButton size="sm" class="flex-1" @click="emit('saveNote', draftNote)">
                 {{ $t('pigments.card.save') }}
-            </button>
+            </PigmentsUiBaseButton>
         </div>
     </div>
 
@@ -70,9 +68,8 @@ watch(
                 <Icon :name="iconName" class="text-lg" />
             </button>
         </div>
-        <button type="button" @click="emit('selectIcon', '')"
-            class="w-full bg-app-bg text-app-text-secondary hover:text-red-400 text-xs py-1.5 rounded border border-app-border transition-colors cursor-pointer">
+        <PigmentsUiBaseButton size="sm" block @click="emit('selectIcon', '')">
             {{ $t('pigments.card.removeIcon') }}
-        </button>
+        </PigmentsUiBaseButton>
     </div>
 </template>

@@ -42,17 +42,12 @@ useClickOutside(menuRef, () => {
 <template>
     <div ref="menuRef" class="hidden lg:flex items-center gap-2">
         <div class="relative">
-            <button type="button" @click.stop="toggleMenu('export')" :class="[
-                'inline-flex h-9 items-center gap-1.5 px-3 rounded-md border text-xs font-semibold transition-colors cursor-pointer select-none',
-                activeMenu === 'export'
-                    ? 'border-pigments-brand text-pigments-brand bg-app-card'
-                    : 'border-app-border bg-app-bg hover:bg-app-card text-app-text'
-            ]">
-                <Icon name="material-symbols:folder-open-rounded" class="text-lg shrink-0" />
+            <PigmentsUiBaseButton icon="material-symbols:folder-open-rounded"
+                right-icon="material-symbols:keyboard-arrow-down-rounded"
+                :right-icon-class="['text-base transition-transform duration-200', activeMenu === 'export' ? 'rotate-180' : '']"
+                :active="activeMenu === 'export'" @click.stop="toggleMenu('export')">
                 <span>{{ $t('pigments.menu.export') }}</span>
-                <Icon name="material-symbols:keyboard-arrow-down-rounded"
-                    :class="['text-base transition-transform duration-200', activeMenu === 'export' ? 'rotate-180' : '']" />
-            </button>
+            </PigmentsUiBaseButton>
 
             <Transition enter-active-class="transition duration-150 ease-out" enter-from-class="opacity-0 scale-95"
                 enter-to-class="opacity-100 scale-100" leave-active-class="transition duration-100 ease-in"
@@ -76,17 +71,12 @@ useClickOutside(menuRef, () => {
         </div>
 
         <div class="relative">
-            <button type="button" @click.stop="toggleMenu('format')" :class="[
-                'inline-flex h-9 items-center gap-1.5 px-3 rounded-md border text-xs font-semibold transition-colors cursor-pointer select-none',
-                activeMenu === 'format'
-                    ? 'border-pigments-brand text-pigments-brand bg-app-card'
-                    : 'border-app-border bg-app-bg hover:bg-app-card text-app-text'
-            ]">
-                <Icon name="material-symbols:palette-rounded" class="text-lg shrink-0" />
+            <PigmentsUiBaseButton icon="material-symbols:palette-rounded"
+                right-icon="material-symbols:keyboard-arrow-down-rounded"
+                :right-icon-class="['text-base transition-transform duration-200', activeMenu === 'format' ? 'rotate-180' : '']"
+                :active="activeMenu === 'format'" @click.stop="toggleMenu('format')">
                 <span>{{ colorFormat }}</span>
-                <Icon name="material-symbols:keyboard-arrow-down-rounded"
-                    :class="['text-base transition-transform duration-200', activeMenu === 'format' ? 'rotate-180' : '']" />
-            </button>
+            </PigmentsUiBaseButton>
 
             <Transition enter-active-class="transition duration-150 ease-out" enter-from-class="opacity-0 scale-95"
                 enter-to-class="opacity-100 scale-100" leave-active-class="transition duration-100 ease-in"
@@ -106,19 +96,16 @@ useClickOutside(menuRef, () => {
                                     : 'text-app-text hover:bg-app-bg'
                             ]">
                             <span>{{ fmt }}</span>
-                            <Icon v-if="colorFormat === fmt" name="material-symbols:check-rounded"
-                                class="text-base" />
+                            <Icon v-if="colorFormat === fmt" name="material-symbols:check-rounded" class="text-base" />
                         </button>
                     </div>
                 </div>
             </Transition>
         </div>
 
-        <button type="button" @click="handleOpenInstructions"
-            class="inline-flex h-9 items-center gap-1.5 px-3 rounded-md border border-app-border bg-app-bg hover:bg-app-card text-xs font-semibold text-app-text transition-colors cursor-pointer select-none">
-            <Icon name="material-symbols:info-rounded" class="text-lg shrink-0" />
+        <PigmentsUiBaseButton icon="material-symbols:info-rounded" @click="handleOpenInstructions">
             <span>{{ $t('pigments.menu.instructions') }}</span>
-        </button>
+        </PigmentsUiBaseButton>
 
         <div class="w-px h-5 bg-app-border mx-1"></div>
     </div>
