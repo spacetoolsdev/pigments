@@ -67,7 +67,7 @@ useClickOutside(cardRef, () => {
 <template>
     <div ref="cardRef" draggable="true" @dragstart.stop="emit('dragStartCard', { groupId, index })" @dragover.prevent
         @drop.stop="emit('dropOnCard', { groupId, index })" :class="[
-            'w-44 rounded-lg flex flex-col relative group/card border border-app-border bg-app-card transition-transform hover:-translate-y-0.5',
+            'w-full sm:w-44 rounded-lg flex flex-col relative group/card border border-app-border bg-app-card transition-transform hover:-translate-y-0.5',
             activePopover ? 'z-30' : ''
         ]">
         <div @click="handleCopySwatch"
@@ -82,49 +82,49 @@ useClickOutside(cardRef, () => {
             </div>
         </div>
 
-        <div class="p-3 flex flex-col gap-2">
-            <div class="flex justify-between items-start border-b border-app-border pb-2">
+        <div class="p-2.5 sm:p-3 flex flex-col gap-2">
+            <div class="flex justify-between items-start gap-1 border-b border-app-border pb-2">
                 <button type="button" @click="cycleFormat" :title="$t('pigments.tooltips.otherFormats')"
-                    class="flex flex-col items-start text-left cursor-pointer group/format min-w-0">
+                    class="flex flex-col items-start text-left cursor-pointer group/format min-w-0 flex-1">
                     <span
                         class="text-[9px] text-app-text-secondary uppercase tracking-wider group-hover/format:text-pigments-brand transition-colors">
                         {{ displayFormatLabel }}
                     </span>
                     <span
-                        class="text-xs font-mono font-bold text-app-text group-hover/format:text-pigments-brand transition-colors truncate max-w-[112px]">
+                        class="w-full text-xs font-mono font-bold text-app-text group-hover/format:text-pigments-brand transition-colors truncate">
                         {{ displayFormatValue }}
                     </span>
                 </button>
 
                 <button type="button" @click="removeColorFromGroup(groupId, color.hex)"
                     :title="$t('pigments.tooltips.deleteColor')"
-                    class="text-app-text-secondary hover:text-red-400 transition-colors cursor-pointer">
+                    class="text-app-text-secondary hover:text-red-400 transition-colors cursor-pointer shrink-0">
                     <Icon name="material-symbols:close-rounded" class="text-base" />
                 </button>
             </div>
 
+            <div class="flex flex-col sm:flex-row gap-1.5 mt-0.5">
+                <PigmentsUiBaseButton size="sm" block class="sm:flex-1 px-1.5" icon="material-symbols:label-rounded"
+                    :active="activePopover === 'tag'" @click.stop="togglePopover('tag')">
+                    <span>{{ $t('pigments.card.tags') }}</span>
+                </PigmentsUiBaseButton>
+
+                <PigmentsUiBaseButton size="sm" block class="sm:flex-1 px-1.5" icon="material-symbols:edit-rounded"
+                    :active="activePopover === 'note'" @click.stop="togglePopover('note')">
+                    <span>{{ $t('pigments.card.note') }}</span>
+                </PigmentsUiBaseButton>
+            </div>
+
             <div v-if="color.note" :title="color.note"
-                class="text-[10px] bg-app-bg px-2 py-1 rounded border border-app-border truncate text-app-text-secondary flex items-center gap-1">
+                class="text-[12px] bg-app-bg px-2 py-1 rounded border border-app-border truncate text-app-text-secondary flex items-center gap-1">
                 <Icon name="material-symbols:comment-rounded" class="text-xs text-pigments-brand shrink-0" />
                 <span class="truncate">{{ color.note }}</span>
             </div>
 
             <div v-if="color.icon"
-                class="text-[10px] text-pigments-brand px-1 truncate flex items-center gap-1 font-medium">
+                class="text-[12px] bg-app-bg px-2 py-1 rounded border border-app-border truncate text-pigments-brand flex items-center gap-1">
                 <Icon :name="color.icon" class="text-sm shrink-0" />
                 <span>{{ $t('pigments.groups.tagLabel') }}</span>
-            </div>
-
-            <div class="flex gap-1.5 mt-0.5">
-                <PigmentsUiBaseButton size="sm" class="flex-1 px-1.5" icon="material-symbols:label-rounded"
-                    :active="activePopover === 'tag'" @click.stop="togglePopover('tag')">
-                    <span>{{ $t('pigments.card.tags') }}</span>
-                </PigmentsUiBaseButton>
-
-                <PigmentsUiBaseButton size="sm" class="flex-1 px-1.5" icon="material-symbols:edit-rounded"
-                    :active="activePopover === 'note'" @click.stop="togglePopover('note')">
-                    <span>{{ $t('pigments.card.note') }}</span>
-                </PigmentsUiBaseButton>
             </div>
         </div>
 

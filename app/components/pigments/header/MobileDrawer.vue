@@ -3,9 +3,11 @@ const emit = defineEmits<{
     exportJson: []
     importJson: []
     openInstructions: []
+    toggleWorkspace: []
 }>()
 
 const { colorFormat, setColorFormat } = usePigments()
+const { isWorkspaceHidden } = usePigmentsUi()
 </script>
 
 <template>
@@ -37,8 +39,17 @@ const { colorFormat, setColorFormat } = usePigments()
             </div>
         </div>
 
-        <PigmentsUiBaseButton block icon="material-symbols:info-rounded" @click="emit('openInstructions')">
-            <span>{{ $t('pigments.menu.instructions') }}</span>
+        <PigmentsUiBaseButton block
+            :icon="isWorkspaceHidden ? 'material-symbols:visibility-rounded' : 'material-symbols:visibility-off-rounded'"
+            :active="isWorkspaceHidden" @click="emit('toggleWorkspace')">
+            <span>{{ $t(isWorkspaceHidden ? 'pigments.menu.showPanel' : 'pigments.menu.hidePanel') }}</span>
         </PigmentsUiBaseButton>
+
+        <div class="pt-3 border-t border-app-border flex items-center justify-end gap-2">
+            <PigmentsCommonLanguageToggle />
+            <PigmentsCommonThemeToggle />
+            <PigmentsCommonHomeButton />
+            <PigmentsCommonGithubButton />
+        </div>
     </div>
 </template>

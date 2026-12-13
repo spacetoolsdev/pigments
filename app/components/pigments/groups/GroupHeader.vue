@@ -62,7 +62,7 @@ useClickOutside(headerRef, () => {
 
 <template>
     <div ref="headerRef" :class="[
-        'relative flex justify-between items-center px-4 py-3.5 border-app-border',
+        'relative flex flex-col md:flex-row md:justify-between md:items-center gap-2.5 px-4 py-3.5 border-app-border',
         isMinimized ? '' : 'border-b'
     ]">
         <div class="flex items-center gap-2.5 min-w-0">

@@ -50,9 +50,9 @@ const onGroupDragStart = (event: DragEvent) => {
 
         <div v-if="!isMinimized" @dragover.prevent
             @drop.self="emit('dropOnCard', { groupId: group.id, index: group.colors.length })"
-            class="flex flex-wrap justify-center gap-3 p-5">
+            class="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-3 p-3 sm:p-5">
             <div v-if="group.colors.length === 0"
-                class="w-full flex flex-col items-center justify-center py-8 text-app-text-secondary/60 border-2 border-dashed border-app-border rounded-xl pointer-events-none select-none">
+                class="col-span-full w-full flex flex-col items-center justify-center py-8 text-app-text-secondary/60 border-2 border-dashed border-app-border rounded-xl pointer-events-none select-none">
                 <Icon name="material-symbols:format-color-fill-rounded" class="text-3xl mb-2" />
                 <span class="text-xs font-semibold">
                     {{ $t('pigments.groups.emptyGroup') }}
@@ -60,7 +60,7 @@ const onGroupDragStart = (event: DragEvent) => {
             </div>
 
             <div v-else-if="visibleColors.length === 0"
-                class="w-full text-center text-app-text-secondary py-6 text-xs font-semibold">
+                class="col-span-full w-full text-center text-app-text-secondary py-6 text-xs font-semibold">
                 {{ $t('pigments.groups.emptyFilterResults') }}
             </div>
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const localePath = useLocalePath()
 const { site } = useAppConfig()
-const { isInstructionsOpen } = usePigmentsUi()
+const { isInstructionsOpen, toggleWorkspace } = usePigmentsUi()
 const { exportJson, importJsonFile } = usePigmentsFiles()
 
 const isMobileDrawerOpen = ref(false)
@@ -30,6 +30,11 @@ const openInstructions = () => {
     isInstructionsOpen.value = true
     isMobileDrawerOpen.value = false
 }
+
+const handleToggleWorkspace = () => {
+    toggleWorkspace()
+    isMobileDrawerOpen.value = false
+}
 </script>
 
 <template>
@@ -49,10 +54,12 @@ const openInstructions = () => {
                 <PigmentsHeaderDesktopMenu @export-json="handleExportJson" @import-json="triggerJsonImport"
                     @open-instructions="openInstructions" />
 
-                <PigmentsCommonLanguageToggle />
-                <PigmentsCommonThemeToggle />
-                <PigmentsCommonHomeButton />
-                <PigmentsCommonGithubButton />
+                <div class="hidden lg:flex items-center gap-2">
+                    <PigmentsCommonLanguageToggle />
+                    <PigmentsCommonThemeToggle />
+                    <PigmentsCommonHomeButton />
+                    <PigmentsCommonGithubButton />
+                </div>
 
                 <PigmentsUiBaseButton size="icon" class="lg:hidden"
                     :icon="isMobileDrawerOpen ? 'material-symbols:close-rounded' : 'material-symbols:menu-rounded'"
@@ -61,7 +68,8 @@ const openInstructions = () => {
         </div>
 
         <PigmentsHeaderMobileDrawer v-if="isMobileDrawerOpen" @export-json="handleExportJson"
-            @import-json="triggerJsonImport" @open-instructions="openInstructions" />
+            @import-json="triggerJsonImport" @open-instructions="openInstructions"
+            @toggle-workspace="handleToggleWorkspace" />
 
         <input ref="jsonInputRef" type="file" accept=".json" class="hidden" @change="onJsonFileChange" />
     </header>
