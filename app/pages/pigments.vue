@@ -6,6 +6,7 @@ definePageMeta({
 const { t, locale } = useI18n()
 const { site } = useAppConfig()
 const { initStore } = usePigments()
+const { isWorkspaceHidden } = usePigmentsUi()
 
 const ogImageUrl = `${site.url}/pigments/og-image.png`
 
@@ -43,7 +44,7 @@ onMounted(() => {
 
 <template>
     <main class="w-full mx-auto max-w-[1600px] px-6 py-8 lg:py-10 flex flex-col gap-8">
-        <div class="w-full flex flex-col lg:flex-row gap-6 items-start">
+        <div v-show="!isWorkspaceHidden" class="w-full flex flex-col lg:flex-row gap-6 items-start">
             <PigmentsCanvasExtractor />
 
             <aside class="w-full lg:w-[360px] shrink-0 flex flex-col gap-5 lg:sticky lg:top-20">

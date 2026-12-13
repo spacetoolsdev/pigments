@@ -6,6 +6,7 @@ const emit = defineEmits<{
 }>()
 
 const { colorFormat, setColorFormat } = usePigments()
+const { isWorkspaceHidden, toggleWorkspace } = usePigmentsUi()
 
 const menuRef = ref<HTMLElement | null>(null)
 const activeMenu = ref<'export' | 'format' | null>(null)
@@ -105,6 +106,12 @@ useClickOutside(menuRef, () => {
 
         <PigmentsUiBaseButton icon="material-symbols:info-rounded" @click="handleOpenInstructions">
             <span>{{ $t('pigments.menu.instructions') }}</span>
+        </PigmentsUiBaseButton>
+
+        <PigmentsUiBaseButton
+            :icon="isWorkspaceHidden ? 'material-symbols:visibility-rounded' : 'material-symbols:visibility-off-rounded'"
+            :active="isWorkspaceHidden" @click="toggleWorkspace">
+            <span>{{ $t(isWorkspaceHidden ? 'pigments.menu.showPanel' : 'pigments.menu.hidePanel') }}</span>
         </PigmentsUiBaseButton>
 
         <div class="w-px h-5 bg-app-border mx-1"></div>

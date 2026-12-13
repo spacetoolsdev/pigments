@@ -7,6 +7,8 @@
             "exportJson": "Exportar para JSON",
             "importJson": "Importar de JSON",
             "instructions": "Instruções",
+            "hidePanel": "Ocultar painel",
+            "showPanel": "Mostrar painel",
             "colorFormat": "Padrão de cores"
         },
         "canvas": {

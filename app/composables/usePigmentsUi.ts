@@ -27,6 +27,7 @@ export const usePigmentsUi = () => {
     const { t } = useI18n()
 
     const isInstructionsOpen = useState<boolean>('pigments-instructions-open', () => false)
+    const isWorkspaceHidden = useState<boolean>('pigments-workspace-hidden', () => false)
     const toasts = useState<PigmentToast[]>('pigments-toasts', () => [])
     const confirmDialog = useState<ConfirmDialogState>('pigments-confirm', emptyConfirmState)
 
@@ -61,6 +62,10 @@ export const usePigmentsUi = () => {
         confirmDialog.value = emptyConfirmState()
     }
 
+    const toggleWorkspace = () => {
+        isWorkspaceHidden.value = !isWorkspaceHidden.value
+    }
+
     const copyText = async (value: string, swatchColor?: string) => {
         if (!import.meta.client) return
         await navigator.clipboard.writeText(value)
@@ -69,6 +74,8 @@ export const usePigmentsUi = () => {
 
     return {
         isInstructionsOpen,
+        isWorkspaceHidden,
+        toggleWorkspace,
         toasts,
         confirmDialog,
         showToast,
