@@ -20,7 +20,7 @@ export const usePigments = () => {
     const { t } = useI18n()
     const { showToast, askConfirm } = usePigmentsUi()
 
-    const currentColor = useState<string>('pigments-current-color', () => '#662D91')
+    const currentColor = useState<string>('pigments-current-color', () => '#00D199')
     const colorFormat = useState<ColorFormat>('pigments-format', () => 'HEX')
     const colorGroups = useState<PigmentGroup[]>('pigments-groups', () => [])
     const activeGroupId = useState<string | null>('pigments-active-group', () => null)
