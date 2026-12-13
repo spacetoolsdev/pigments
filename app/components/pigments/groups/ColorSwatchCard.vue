@@ -66,8 +66,10 @@ useClickOutside(cardRef, () => {
 
 <template>
     <div ref="cardRef" draggable="true" @dragstart.stop="emit('dragStartCard', { groupId, index })" @dragover.prevent
-        @drop.stop="emit('dropOnCard', { groupId, index })"
-        class="w-40 rounded-lg flex flex-col relative group/card border border-app-border bg-app-card transition-transform hover:-translate-y-0.5">
+        @drop.stop="emit('dropOnCard', { groupId, index })" :class="[
+            'w-44 rounded-lg flex flex-col relative group/card border border-app-border bg-app-card transition-transform hover:-translate-y-0.5',
+            activePopover ? 'z-30' : ''
+        ]">
         <div @click="handleCopySwatch"
             class="h-20 w-full relative cursor-pointer rounded-t-lg overflow-hidden bg-pigments-checkerboard">
             <div class="w-full h-full flex items-center justify-center"

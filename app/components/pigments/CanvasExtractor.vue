@@ -46,7 +46,7 @@ const {
             <div v-if="!hasImage"
                 class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10 pointer-events-none">
                 <div
-                    class="w-full max-w-md p-8 sm:p-10 border-2 border-dashed border-app-border rounded-2xl bg-app-card/80 flex flex-col items-center gap-4">
+                    class="w-full max-w-md p-8 sm:p-10 border-2 border-dashed border-app-border rounded-xl bg-app-card/80 flex flex-col items-center gap-4">
                     <div
                         class="w-14 h-14 rounded-full bg-app-bg border border-app-border flex items-center justify-center text-pigments-brand">
                         <Icon name="material-symbols:image-rounded" class="text-3xl" />

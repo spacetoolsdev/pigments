@@ -35,7 +35,7 @@ const handleDropOnCard = (target: { groupId: string; index: number }) => {
 <template>
     <section class="w-full flex flex-col gap-5">
         <div v-if="colorGroups.length === 0"
-            class="flex flex-col items-center justify-center py-14 px-6 border border-dashed border-app-border rounded-xl bg-app-card/50 text-center">
+            class="flex flex-col items-center justify-center py-14 px-6 border-2 border-dashed border-app-border rounded-xl bg-app-card/50 text-center">
             <Icon name="material-symbols:palette-rounded" class="text-4xl text-app-text-secondary mb-3" />
             <h2 class="text-base sm:text-lg font-bold text-app-text">
                 {{ $t('pigments.groups.emptyTitle') }}

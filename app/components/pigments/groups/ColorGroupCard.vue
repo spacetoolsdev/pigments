@@ -50,7 +50,7 @@ const onGroupDragStart = (event: DragEvent) => {
 
         <div v-if="!isMinimized" @dragover.prevent
             @drop.self="emit('dropOnCard', { groupId: group.id, index: group.colors.length })"
-            class="flex flex-wrap justify-center gap-4 p-5">
+            class="flex flex-wrap justify-center gap-3 p-5">
             <div v-if="group.colors.length === 0"
                 class="w-full flex flex-col items-center justify-center py-8 text-app-text-secondary/60 border-2 border-dashed border-app-border rounded-xl pointer-events-none select-none">
                 <Icon name="material-symbols:format-color-fill-rounded" class="text-3xl mb-2" />

@@ -61,23 +61,25 @@ onMounted(() => {
                 <div class="w-full h-full" :style="{ backgroundColor: currentColor }" />
             </div>
 
-            <div class="relative flex-1 h-9">
-                <button v-if="supportsEyeDropper" type="button" @click="openScreenEyeDropper"
-                    :title="$t('pigments.picker.eyedropperTooltip')"
-                    class="absolute left-1 top-1/2 -translate-y-1/2 w-7 h-7 rounded-sm flex items-center justify-center text-app-text-secondary hover:text-app-text hover:bg-app-card transition-colors cursor-pointer">
-                    <Icon name="material-symbols:colorize-rounded" class="text-base" />
-                </button>
+            <PigmentsUiBaseInput v-model="manualInput" wrapper-class="flex-1"
+                class="px-9 font-mono font-semibold text-center uppercase" @focus="isInputFocused = true"
+                @blur="commitManualColor" @keydown.enter="commitManualColor">
+                <template v-if="supportsEyeDropper" #left>
+                    <button type="button" @click="openScreenEyeDropper" :title="$t('pigments.picker.eyedropperTooltip')"
+                        class="w-7 h-7 rounded-sm flex items-center justify-center text-app-text-secondary hover:text-app-text hover:bg-app-card transition-colors cursor-pointer">
+                        <Icon name="material-symbols:colorize-rounded" class="text-base" />
+                    </button>
+                </template>
 
-                <input v-model="manualInput" type="text" @focus="isInputFocused = true" @blur="commitManualColor"
-                    @keydown.enter="commitManualColor"
-                    class="w-full h-9 px-9 bg-app-bg border border-app-border text-app-text rounded-md text-xs font-mono font-semibold text-center uppercase focus:outline-none focus:border-pigments-brand transition-colors" />
-
-                <button type="button" @click="handleCopyCurrent" :title="$t('pigments.picker.copyTooltip')"
-                    class="absolute right-1 top-1/2 -translate-y-1/2 w-7 h-7 rounded-sm flex items-center justify-center text-app-text-secondary hover:text-app-text hover:bg-app-card transition-colors cursor-pointer">
-                    <Icon :name="copied ? 'material-symbols:check-rounded' : 'material-symbols:content-copy-rounded'"
-                        :class="['text-base', copied ? 'text-app-text' : '']" />
-                </button>
-            </div>
+                <template #right>
+                    <button type="button" @click="handleCopyCurrent" :title="$t('pigments.picker.copyTooltip')"
+                        class="w-7 h-7 rounded-sm flex items-center justify-center text-app-text-secondary hover:text-app-text hover:bg-app-card transition-colors cursor-pointer">
+                        <Icon
+                            :name="copied ? 'material-symbols:check-rounded' : 'material-symbols:content-copy-rounded'"
+                            :class="['text-base', copied ? 'text-app-text' : '']" />
+                    </button>
+                </template>
+            </PigmentsUiBaseInput>
         </div>
 
         <div class="flex w-full h-9 rounded-md overflow-hidden border border-app-border">

@@ -82,20 +82,70 @@ useClickOutside(headerRef, () => {
                     class="text-xl" />
             </button>
 
-            <button type="button" @click.stop="togglePopover('rename')" :title="$t('pigments.tooltips.editGroupName')"
-                class="text-base sm:text-lg font-bold text-app-text hover:text-pigments-brand transition-colors cursor-pointer truncate text-left">
-                {{ group.name }}
-            </button>
+            <div class="relative min-w-0">
+                <button type="button" @click.stop="togglePopover('rename')"
+                    :title="$t('pigments.tooltips.editGroupName')"
+                    class="max-w-full text-base sm:text-lg font-bold text-app-text hover:text-pigments-brand transition-colors cursor-pointer truncate text-left">
+                    {{ group.name }}
+                </button>
+
+                <PigmentsUiBasePopover :open="activePopover === 'rename'" align="left" width-class="w-60">
+                    <PigmentsUiBaseInput v-model="renameDraft" size="sm"
+                        :placeholder="$t('pigments.card.groupNamePlaceholder')" @keydown.enter.prevent="saveRename" />
+                    <PigmentsUiBaseButton size="sm" block @click="saveRename">
+                        {{ $t('pigments.card.save') }}
+                    </PigmentsUiBaseButton>
+                </PigmentsUiBasePopover>
+            </div>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-            <PigmentsUiBaseButton size="icon-sm" icon="material-symbols:search-rounded"
-                :active="Boolean(activeSearchTerm)" :title="$t('pigments.tooltips.searchNote')"
-                @click.stop="togglePopover('search')" />
+            <div class="relative">
+                <PigmentsUiBaseButton size="icon-sm" icon="material-symbols:search-rounded"
+                    :active="Boolean(activeSearchTerm)" :title="$t('pigments.tooltips.searchNote')"
+                    @click.stop="togglePopover('search')" />
 
-            <PigmentsUiBaseButton size="icon-sm" icon="material-symbols:filter-alt-rounded"
-                :active="Boolean(activeFilterIcon)" :title="$t('pigments.tooltips.filterTags')"
-                @click.stop="togglePopover('filter')" />
+                <PigmentsUiBasePopover :open="activePopover === 'search'" align="right" width-class="w-60">
+                    <PigmentsUiBaseInput v-model="searchDraft" size="sm"
+                        :placeholder="$t('pigments.card.searchPlaceholder')" @keydown.enter.prevent="applySearch()" />
+                    <div class="flex gap-2">
+                        <PigmentsUiBaseButton size="sm" class="flex-1" @click="applySearch('')">
+                            {{ $t('pigments.card.clearSearch') }}
+                        </PigmentsUiBaseButton>
+                        <PigmentsUiBaseButton size="sm" class="flex-1" @click="applySearch()">
+                            {{ $t('pigments.card.save') }}
+                        </PigmentsUiBaseButton>
+                    </div>
+                </PigmentsUiBasePopover>
+            </div>
+
+            <div class="relative">
+                <PigmentsUiBaseButton size="icon-sm" icon="material-symbols:filter-alt-rounded"
+                    :active="Boolean(activeFilterIcon)" :title="$t('pigments.tooltips.filterTags')"
+                    @click.stop="togglePopover('filter')" />
+
+                <PigmentsUiBasePopover :open="activePopover === 'filter'" align="right" width-class="w-56">
+                    <p v-if="uniqueGroupIcons.length === 0" class="text-center text-xs text-app-text-secondary py-2">
+                        {{ $t('pigments.card.noTags') }}
+                    </p>
+                    <template v-else>
+                        <div class="grid grid-cols-4 gap-1.5">
+                            <button v-for="iconName in uniqueGroupIcons" :key="iconName" type="button"
+                                @click="applyFilter(iconName)" :class="[
+                                    'p-1.5 rounded bg-app-bg border flex items-center justify-center transition-colors cursor-pointer',
+                                    activeFilterIcon === iconName
+                                        ? 'border-pigments-brand text-pigments-brand'
+                                        : 'border-app-border text-app-text-secondary hover:border-pigments-brand hover:text-app-text'
+                                ]">
+                                <Icon :name="iconName" class="text-lg" />
+                            </button>
+                        </div>
+                        <PigmentsUiBaseButton size="sm" block @click="applyFilter('')">
+                            {{ $t('pigments.card.clearFilter') }}
+                        </PigmentsUiBaseButton>
+                    </template>
+                </PigmentsUiBasePopover>
+            </div>
 
             <PigmentsUiBaseButton size="icon-sm"
                 :icon="isMinimized ? 'material-symbols:keyboard-arrow-down-rounded' : 'material-symbols:keyboard-arrow-up-rounded'"
@@ -104,54 +154,6 @@ useClickOutside(headerRef, () => {
 
             <PigmentsUiBaseButton size="icon-sm" icon="material-symbols:delete-rounded"
                 :title="$t('pigments.tooltips.deleteGroup')" @click="deleteGroup(group.id)" />
-        </div>
-
-        <div v-if="activePopover === 'rename'" @click.stop
-            class="absolute left-12 top-full mt-1.5 z-40 w-60 rounded-lg border border-pigments-brand bg-app-card p-3 shadow-xl flex flex-col gap-2">
-            <input v-model="renameDraft" type="text" @keydown.enter.prevent="saveRename"
-                :placeholder="$t('pigments.card.groupNamePlaceholder')"
-                class="w-full bg-app-bg border border-app-border text-app-text text-xs p-2 rounded focus:outline-none focus:border-pigments-brand" />
-            <PigmentsUiBaseButton size="sm" block @click="saveRename">
-                {{ $t('pigments.card.save') }}
-            </PigmentsUiBaseButton>
-        </div>
-
-        <div v-if="activePopover === 'search'" @click.stop
-            class="absolute right-16 top-full mt-1.5 z-40 w-60 rounded-lg border border-pigments-brand bg-app-card p-3 shadow-xl flex flex-col gap-2">
-            <input v-model="searchDraft" type="text" @keydown.enter.prevent="applySearch()"
-                :placeholder="$t('pigments.card.searchPlaceholder')"
-                class="w-full bg-app-bg border border-app-border text-app-text text-xs p-2 rounded focus:outline-none focus:border-pigments-brand" />
-            <div class="flex gap-2">
-                <PigmentsUiBaseButton size="sm" class="flex-1" @click="applySearch('')">
-                    {{ $t('pigments.card.clearSearch') }}
-                </PigmentsUiBaseButton>
-                <PigmentsUiBaseButton size="sm" class="flex-1" @click="applySearch()">
-                    {{ $t('pigments.card.save') }}
-                </PigmentsUiBaseButton>
-            </div>
-        </div>
-
-        <div v-if="activePopover === 'filter'" @click.stop
-            class="absolute right-8 top-full mt-1.5 z-40 w-56 rounded-lg border border-pigments-brand bg-app-card p-3 shadow-xl flex flex-col gap-2">
-            <p v-if="uniqueGroupIcons.length === 0" class="text-center text-xs text-app-text-secondary py-2">
-                {{ $t('pigments.card.noTags') }}
-            </p>
-            <template v-else>
-                <div class="grid grid-cols-4 gap-1.5">
-                    <button v-for="iconName in uniqueGroupIcons" :key="iconName" type="button"
-                        @click="applyFilter(iconName)" :class="[
-                            'p-1.5 rounded bg-app-bg border flex items-center justify-center transition-colors cursor-pointer',
-                            activeFilterIcon === iconName
-                                ? 'border-pigments-brand text-pigments-brand'
-                                : 'border-app-border text-app-text-secondary hover:border-pigments-brand hover:text-app-text'
-                        ]">
-                        <Icon :name="iconName" class="text-lg" />
-                    </button>
-                </div>
-                <PigmentsUiBaseButton size="sm" block @click="applyFilter('')">
-                    {{ $t('pigments.card.clearFilter') }}
-                </PigmentsUiBaseButton>
-            </template>
         </div>
     </div>
 </template>
