@@ -4,5 +4,5 @@ const localePath = useLocalePath()
 
 <template>
     <PigmentsUiBaseButton :to="localePath('/')" size="icon" icon="material-symbols:home-rounded"
-        aria-label="Voltar para a Space Tools" />
+        :aria-label="$t('pigments.aria.backHome')" />
 </template>

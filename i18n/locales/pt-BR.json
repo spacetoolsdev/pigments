@@ -59,6 +59,17 @@
             "otherFormats": "Alternar formato de cor",
             "deleteColor": "Excluir cor"
         },
+        "aria": {
+            "openMenu": "Abrir menu da ferramenta",
+            "selectLanguage": "Selecionar idioma",
+            "toggleTheme": "Alternar tema",
+            "backHome": "Voltar para a Space Tools",
+            "githubRepo": "Repositório do Pigments no GitHub",
+            "closeInstructions": "Fechar instruções",
+            "hueSlider": "Matiz",
+            "opacitySlider": "Opacidade",
+            "densitySlider": "Densidade"
+        },
         "modals": {
             "confirm": "Confirmar",
             "cancel": "Cancelar",
@@ -91,6 +102,7 @@
             "s3Li2": "Use o seletor lateral para ajustar matiz, saturação, brilho, transparência, densidade ou escolher variações.",
             "s4Title": "4. Gerenciando grupos e cartões",
             "s4Li1": "Arraste grupos pela alça lateral para reordenar ou arraste cartões de cores entre grupos diferentes.",
+            "s4Li2": "Adicione anotações e ícones de tag aos cartões para filtrar e buscar rapidamente dentro de cada grupo.",
             "s5Title": "5. Salvando e exportando",
             "s5Li1": "No menu Exportar, salve um backup completo em JSON ou restaure um arquivo anterior."
         },

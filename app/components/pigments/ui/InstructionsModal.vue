@@ -19,7 +19,7 @@ const closeModal = () => {
 <template>
     <PigmentsUiBaseModal :open="isInstructionsOpen" panel-class="max-w-xl p-6 sm:p-8" @close="closeModal">
         <PigmentsUiBaseButton size="icon-sm" icon="material-symbols:close-rounded" icon-class="text-xl"
-            class="absolute top-4 right-4" aria-label="Fechar instruções" @click="closeModal" />
+            class="absolute top-4 right-4" :aria-label="$t('pigments.aria.closeInstructions')" @click="closeModal" />
 
         <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-5">
             {{ $t('pigments.instructions.title') }}

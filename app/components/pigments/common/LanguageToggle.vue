@@ -14,7 +14,7 @@ const {
     <div ref="dropdownRef" class="relative inline-block text-left" @mouseenter="openMenu" @mouseleave="closeMenu">
         <PigmentsUiBaseButton icon="material-symbols:globe" right-icon="material-symbols:keyboard-arrow-down-rounded"
             :right-icon-class="['text-base transition-transform duration-200', isOpen ? 'rotate-180' : '']"
-            :active="isOpen" aria-label="Selecionar idioma" @click="isOpen = !isOpen" />
+            :active="isOpen" :aria-label="$t('pigments.aria.selectLanguage')" @click="isOpen = !isOpen" />
 
         <Transition enter-active-class="transition duration-150 ease-out" enter-from-class="opacity-0 scale-95"
             enter-to-class="opacity-100 scale-100" leave-active-class="transition duration-100 ease-in"

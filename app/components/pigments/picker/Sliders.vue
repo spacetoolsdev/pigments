@@ -77,7 +77,8 @@ onUnmounted(() => window.removeEventListener('mouseup', onWindowMouseUp))
     <div class="flex flex-col gap-3">
         <div class="relative w-full h-4">
             <input type="range" min="0" max="360" :value="h"
-                @input="emit('update:h', Number(($event.target as HTMLInputElement).value))" aria-label="Matiz"
+                @input="emit('update:h', Number(($event.target as HTMLInputElement).value))"
+                :aria-label="$t('pigments.aria.hueSlider')"
                 class="absolute w-full h-full opacity-0 cursor-pointer z-20 m-0" />
             <div class="w-full h-full rounded-full border border-app-border pointer-events-none"
                 style="background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%);" />
@@ -87,7 +88,8 @@ onUnmounted(() => window.removeEventListener('mouseup', onWindowMouseUp))
 
         <div class="relative w-full h-4">
             <input type="range" min="0" max="1" step="0.01" :value="a"
-                @input="emit('update:a', Number(($event.target as HTMLInputElement).value))" aria-label="Opacidade"
+                @input="emit('update:a', Number(($event.target as HTMLInputElement).value))"
+                :aria-label="$t('pigments.aria.opacitySlider')"
                 class="absolute w-full h-full opacity-0 cursor-pointer z-20 m-0" />
             <div
                 class="w-full h-full rounded-full border border-app-border pointer-events-none bg-pigments-checkerboard overflow-hidden">
@@ -103,7 +105,7 @@ onUnmounted(() => window.removeEventListener('mouseup', onWindowMouseUp))
                 :title="$t('pigments.picker.densityTooltip')" />
             <div class="relative flex-1 h-4">
                 <input type="range" min="0" max="200" :value="densityPercent" @mousedown="onDensityStart"
-                    @input="onDensitySliderInput" aria-label="Densidade"
+                    @input="onDensitySliderInput" :aria-label="$t('pigments.aria.densitySlider')"
                     class="absolute w-full h-full opacity-0 cursor-pointer z-20 m-0" />
                 <div class="w-full h-full rounded-full border border-app-border pointer-events-none"
                     :style="{ background: `linear-gradient(to right, #ffffff 0%, ${solidCurrentHex} 50%, #000000 100%)` }" />

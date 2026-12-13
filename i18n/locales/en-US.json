@@ -59,6 +59,17 @@
             "otherFormats": "Switch color format",
             "deleteColor": "Delete color"
         },
+        "aria": {
+            "openMenu": "Open tool menu",
+            "selectLanguage": "Select language",
+            "toggleTheme": "Toggle theme",
+            "backHome": "Back to Space Tools",
+            "githubRepo": "Pigments GitHub repository",
+            "closeInstructions": "Close instructions",
+            "hueSlider": "Hue",
+            "opacitySlider": "Opacity",
+            "densitySlider": "Density"
+        },
         "modals": {
             "confirm": "Confirm",
             "cancel": "Cancel",

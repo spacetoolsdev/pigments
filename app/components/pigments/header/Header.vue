@@ -54,13 +54,9 @@ const openInstructions = () => {
                 <PigmentsCommonHomeButton />
                 <PigmentsCommonGithubButton />
 
-                <PigmentsUiBaseButton
-                    size="icon"
-                    class="lg:hidden"
+                <PigmentsUiBaseButton size="icon" class="lg:hidden"
                     :icon="isMobileDrawerOpen ? 'material-symbols:close-rounded' : 'material-symbols:menu-rounded'"
-                    aria-label="Abrir menu da ferramenta"
-                    @click="isMobileDrawerOpen = !isMobileDrawerOpen"
-                />
+                    :aria-label="$t('pigments.aria.openMenu')" @click="isMobileDrawerOpen = !isMobileDrawerOpen" />
             </div>
         </div>
 
