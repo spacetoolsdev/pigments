@@ -43,7 +43,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <main class="w-full mx-auto max-w-[1600px] px-6 py-8 lg:py-10 flex flex-col gap-8">
+    <main class="w-full mx-auto max-w-[1600px] px-4 py-8 lg:py-10 flex flex-col gap-8">
         <div v-show="!isWorkspaceHidden" class="w-full flex flex-col lg:flex-row gap-6 items-start">
             <PigmentsCanvasExtractor />
 

@@ -45,8 +45,8 @@ const { isWorkspaceHidden } = usePigmentsUi()
             <span>{{ $t(isWorkspaceHidden ? 'pigments.menu.showPanel' : 'pigments.menu.hidePanel') }}</span>
         </PigmentsUiBaseButton>
 
-        <div class="pt-3 border-t border-app-border flex items-center justify-end gap-2">
-            <PigmentsCommonLanguageToggle />
+        <div class="pt-3 border-t border-app-border flex items-center gap-2">
+            <PigmentsCommonLanguageToggle mobile class="flex-1" />
             <PigmentsCommonThemeToggle />
             <PigmentsCommonHomeButton />
             <PigmentsCommonGithubButton />

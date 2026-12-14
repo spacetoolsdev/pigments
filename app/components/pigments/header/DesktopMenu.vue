@@ -10,9 +10,34 @@ const { isWorkspaceHidden, toggleWorkspace } = usePigmentsUi()
 
 const menuRef = ref<HTMLElement | null>(null)
 const activeMenu = ref<'export' | 'format' | null>(null)
+let closeTimeout: ReturnType<typeof setTimeout> | null = null
+
+const openMenu = (menu: 'export' | 'format') => {
+    if (closeTimeout) clearTimeout(closeTimeout)
+    activeMenu.value = menu
+}
+
+const closeMenu = () => {
+    closeTimeout = setTimeout(() => {
+        activeMenu.value = null
+    }, 150)
+}
 
 const toggleMenu = (menu: 'export' | 'format') => {
+    if (closeTimeout) clearTimeout(closeTimeout)
     activeMenu.value = activeMenu.value === menu ? null : menu
+}
+
+const handlePointerEnter = (event: PointerEvent, menu: 'export' | 'format') => {
+    if (event.pointerType === 'mouse') {
+        openMenu(menu)
+    }
+}
+
+const handlePointerLeave = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse') {
+        closeMenu()
+    }
 }
 
 const handleSelectFormat = (fmt: ColorFormat) => {
@@ -38,11 +63,15 @@ const handleOpenInstructions = () => {
 useClickOutside(menuRef, () => {
     activeMenu.value = null
 })
+
+onUnmounted(() => {
+    if (closeTimeout) clearTimeout(closeTimeout)
+})
 </script>
 
 <template>
     <div ref="menuRef" class="hidden lg:flex items-center gap-2">
-        <div class="relative">
+        <div class="relative" @pointerenter="handlePointerEnter($event, 'export')" @pointerleave="handlePointerLeave">
             <PigmentsUiBaseButton icon="material-symbols:folder-open-rounded"
                 right-icon="material-symbols:keyboard-arrow-down-rounded"
                 :right-icon-class="['text-base transition-transform duration-200', activeMenu === 'export' ? 'rotate-180' : '']"
@@ -50,11 +79,9 @@ useClickOutside(menuRef, () => {
                 <span>{{ $t('pigments.menu.export') }}</span>
             </PigmentsUiBaseButton>
 
-            <Transition enter-active-class="transition duration-150 ease-out" enter-from-class="opacity-0 scale-95"
-                enter-to-class="opacity-100 scale-100" leave-active-class="transition duration-100 ease-in"
-                leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
+            <PigmentsUiBaseTransition>
                 <div v-if="activeMenu === 'export'"
-                    class="absolute right-0 mt-1.5 w-52 origin-top-right rounded-lg border border-app-border bg-app-card p-1.5 shadow-lg z-50">
+                    class="absolute right-0 mt-1.5 w-44 origin-top-right rounded-lg border border-app-border bg-app-card p-1.5 shadow-lg z-50">
                     <button type="button" @click="handleExportJson"
                         class="w-full flex items-center gap-2 px-2.5 py-2 text-xs font-medium rounded-md text-app-text hover:bg-app-bg transition-colors cursor-pointer text-left">
                         <Icon name="material-symbols:sim-card-download-rounded"
@@ -68,10 +95,10 @@ useClickOutside(menuRef, () => {
                         <span>{{ $t('pigments.menu.importJson') }}</span>
                     </button>
                 </div>
-            </Transition>
+            </PigmentsUiBaseTransition>
         </div>
 
-        <div class="relative">
+        <div class="relative" @pointerenter="handlePointerEnter($event, 'format')" @pointerleave="handlePointerLeave">
             <PigmentsUiBaseButton icon="material-symbols:palette-rounded"
                 right-icon="material-symbols:keyboard-arrow-down-rounded"
                 :right-icon-class="['text-base transition-transform duration-200', activeMenu === 'format' ? 'rotate-180' : '']"
@@ -79,11 +106,9 @@ useClickOutside(menuRef, () => {
                 <span>{{ colorFormat }}</span>
             </PigmentsUiBaseButton>
 
-            <Transition enter-active-class="transition duration-150 ease-out" enter-from-class="opacity-0 scale-95"
-                enter-to-class="opacity-100 scale-100" leave-active-class="transition duration-100 ease-in"
-                leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
+            <PigmentsUiBaseTransition>
                 <div v-if="activeMenu === 'format'"
-                    class="absolute right-0 mt-1.5 w-44 origin-top-right rounded-lg border border-app-border bg-app-card p-1.5 shadow-lg z-50">
+                    class="absolute right-0 mt-1.5 w-36 origin-top-right rounded-lg border border-app-border bg-app-card p-1.5 shadow-lg z-50">
                     <span
                         class="block px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-app-text-secondary">
                         {{ $t('pigments.menu.colorFormat') }}
@@ -101,7 +126,7 @@ useClickOutside(menuRef, () => {
                         </button>
                     </div>
                 </div>
-            </Transition>
+            </PigmentsUiBaseTransition>
         </div>
 
         <PigmentsUiBaseButton icon="material-symbols:info-rounded" @click="handleOpenInstructions">

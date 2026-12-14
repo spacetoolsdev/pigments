@@ -39,7 +39,7 @@ const handleToggleWorkspace = () => {
 
 <template>
     <header class="sticky top-0 z-50 w-full border-b border-app-border bg-app-bg">
-        <div class="mx-auto flex h-14 max-w-[1600px] items-center justify-between px-6">
+        <div class="relative z-10 bg-app-bg mx-auto flex h-14 max-w-[1600px] items-center justify-between px-4">
             <div class="flex items-center gap-3">
                 <NuxtLink :to="localePath('/pigments')" class="flex items-center gap-2 mt-1 cursor-pointer select-none"
                     :aria-label="`Pigments - ${site.name}`">
@@ -67,9 +67,11 @@ const handleToggleWorkspace = () => {
             </div>
         </div>
 
-        <PigmentsHeaderMobileDrawer v-if="isMobileDrawerOpen" @export-json="handleExportJson"
-            @import-json="triggerJsonImport" @open-instructions="openInstructions"
-            @toggle-workspace="handleToggleWorkspace" />
+        <PigmentsUiBaseTransition variant="drawer">
+            <PigmentsHeaderMobileDrawer v-if="isMobileDrawerOpen" @export-json="handleExportJson"
+                @import-json="triggerJsonImport" @open-instructions="openInstructions"
+                @toggle-workspace="handleToggleWorkspace" />
+        </PigmentsUiBaseTransition>
 
         <input ref="jsonInputRef" type="file" accept=".json" class="hidden" @change="onJsonFileChange" />
     </header>
