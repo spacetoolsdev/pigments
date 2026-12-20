@@ -9,7 +9,7 @@ function toggleLightDark() {
 
 <template>
     <PigmentsUiBaseButton size="icon" :aria-label="$t('pigments.aria.toggleTheme')" @click="toggleLightDark">
-        <Icon name="material-symbols:moon-stars-rounded" class="text-xl shrink-0 inline-block light:hidden" />
-        <Icon name="material-symbols:wb-sunny-rounded" class="text-xl shrink-0 hidden light:inline-block" />
+        <Icon name="tabler:moon-stars" class="text-xl shrink-0 inline-block light:hidden" />
+        <Icon name="tabler:sun-high" class="text-xl shrink-0 hidden light:inline-block" />
     </PigmentsUiBaseButton>
 </template>

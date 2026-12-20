@@ -13,11 +13,11 @@ const handleCreateGroup = () => {
         <PigmentsUiBaseInput v-model="groupName" :placeholder="$t('pigments.groups.newGroupPlaceholder')"
             @keydown.enter.prevent="handleCreateGroup" />
 
-        <PigmentsUiBaseButton block icon="material-symbols:ad-group" @click="handleCreateGroup">
+        <PigmentsUiBaseButton block icon="tabler:stack-plus" @click="handleCreateGroup">
             <span>{{ $t('pigments.groups.createGroup') }}</span>
         </PigmentsUiBaseButton>
 
-        <PigmentsUiBaseButton block icon="material-symbols:delete-sweep-rounded" @click="clearAllHistory">
+        <PigmentsUiBaseButton block icon="tabler:trash" @click="clearAllHistory">
             <span>{{ $t('pigments.groups.clearHistory') }}</span>
         </PigmentsUiBaseButton>
     </div>

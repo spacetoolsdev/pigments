@@ -72,8 +72,8 @@ onUnmounted(() => {
 <template>
     <div ref="menuRef" class="hidden lg:flex items-center gap-2">
         <div class="relative" @pointerenter="handlePointerEnter($event, 'export')" @pointerleave="handlePointerLeave">
-            <PigmentsUiBaseButton icon="material-symbols:folder-open-rounded"
-                right-icon="material-symbols:keyboard-arrow-down-rounded"
+            <PigmentsUiBaseButton icon="tabler:folder"
+                right-icon="tabler:chevron-down"
                 :right-icon-class="['text-base transition-transform duration-200', activeMenu === 'export' ? 'rotate-180' : '']"
                 :active="activeMenu === 'export'" @click.stop="toggleMenu('export')">
                 <span>{{ $t('pigments.menu.export') }}</span>
@@ -84,13 +84,13 @@ onUnmounted(() => {
                     class="absolute right-0 mt-1.5 w-44 origin-top-right rounded-lg border border-app-border bg-app-card p-1.5 shadow-lg z-50">
                     <button type="button" @click="handleExportJson"
                         class="w-full flex items-center gap-2 px-2.5 py-2 text-xs font-medium rounded-md text-app-text hover:bg-app-bg transition-colors cursor-pointer text-left">
-                        <Icon name="material-symbols:sim-card-download-rounded"
+                        <Icon name="tabler:file-download"
                             class="text-lg text-app-text-secondary shrink-0" />
                         <span>{{ $t('pigments.menu.exportJson') }}</span>
                     </button>
                     <button type="button" @click="handleImportJson"
                         class="w-full flex items-center gap-2 px-2.5 py-2 text-xs font-medium rounded-md text-app-text hover:bg-app-bg transition-colors cursor-pointer text-left">
-                        <Icon name="material-symbols:upload-file-rounded"
+                        <Icon name="tabler:file-upload"
                             class="text-lg text-app-text-secondary shrink-0" />
                         <span>{{ $t('pigments.menu.importJson') }}</span>
                     </button>
@@ -99,8 +99,8 @@ onUnmounted(() => {
         </div>
 
         <div class="relative" @pointerenter="handlePointerEnter($event, 'format')" @pointerleave="handlePointerLeave">
-            <PigmentsUiBaseButton icon="material-symbols:palette-rounded"
-                right-icon="material-symbols:keyboard-arrow-down-rounded"
+            <PigmentsUiBaseButton icon="tabler:palette"
+                right-icon="tabler:chevron-down"
                 :right-icon-class="['text-base transition-transform duration-200', activeMenu === 'format' ? 'rotate-180' : '']"
                 :active="activeMenu === 'format'" @click.stop="toggleMenu('format')">
                 <span>{{ colorFormat }}</span>
@@ -122,19 +122,19 @@ onUnmounted(() => {
                                     : 'text-app-text hover:bg-app-bg'
                             ]">
                             <span>{{ fmt }}</span>
-                            <Icon v-if="colorFormat === fmt" name="material-symbols:check-rounded" class="text-base" />
+                            <Icon v-if="colorFormat === fmt" name="tabler:check" class="text-base" />
                         </button>
                     </div>
                 </div>
             </PigmentsUiBaseTransition>
         </div>
 
-        <PigmentsUiBaseButton icon="material-symbols:info-rounded" @click="handleOpenInstructions">
+        <PigmentsUiBaseButton icon="tabler:info-square" @click="handleOpenInstructions">
             <span>{{ $t('pigments.menu.instructions') }}</span>
         </PigmentsUiBaseButton>
 
         <PigmentsUiBaseButton
-            :icon="isWorkspaceHidden ? 'material-symbols:visibility-rounded' : 'material-symbols:visibility-off-rounded'"
+            :icon="isWorkspaceHidden ? 'tabler:eye' : 'tabler:eye-off'"
             :active="isWorkspaceHidden" @click="toggleWorkspace">
             <span>{{ $t(isWorkspaceHidden ? 'pigments.menu.showPanel' : 'pigments.menu.hidePanel') }}</span>
         </PigmentsUiBaseButton>

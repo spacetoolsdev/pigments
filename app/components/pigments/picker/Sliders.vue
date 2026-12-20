@@ -101,7 +101,7 @@ onUnmounted(() => window.removeEventListener('mouseup', onWindowMouseUp))
         </div>
 
         <div class="flex items-center gap-2.5 mt-0.5">
-            <Icon name="material-symbols:contrast-rounded" class="text-base text-app-text-secondary shrink-0"
+            <Icon name="tabler:contrast" class="text-base text-app-text-secondary shrink-0"
                 :title="$t('pigments.picker.densityTooltip')" />
             <div class="relative flex-1 h-4">
                 <input type="range" min="0" max="200" :value="densityPercent" @mousedown="onDensityStart"

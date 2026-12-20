@@ -32,8 +32,8 @@ const handlePointerLeave = (event: PointerEvent) => {
 <template>
     <div ref="dropdownRef" :class="['relative text-left', mobile ? 'block w-full' : 'inline-block']"
         @pointerenter="handlePointerEnter" @pointerleave="handlePointerLeave">
-        <PigmentsUiBaseButton :block="mobile" icon="material-symbols:globe"
-            right-icon="material-symbols:keyboard-arrow-down-rounded" :right-icon-class="[
+        <PigmentsUiBaseButton :block="mobile" icon="tabler:world"
+            right-icon="tabler:chevron-down" :right-icon-class="[
                 'text-base transition-transform duration-200',
                 mobile ? 'ml-auto' : '',
                 isOpen ? 'rotate-180' : ''
@@ -56,7 +56,7 @@ const handlePointerLeave = (event: PointerEvent) => {
                                 : 'text-app-text hover:bg-app-bg'
                         ]">
                         <span>{{ lang.label }}</span>
-                        <Icon v-if="locale === lang.code" name="material-symbols:check-rounded"
+                        <Icon v-if="locale === lang.code" name="tabler:check"
                             class="text-base shrink-0" />
                     </button>
                 </div>

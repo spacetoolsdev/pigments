@@ -12,11 +12,11 @@ const { toasts } = usePigmentsUi()
                         :style="{ backgroundColor: toast.swatchColor }" />
                     <span v-else-if="toast.isError"
                         class="w-5 h-5 rounded-full bg-red-500/20 text-red-500 flex items-center justify-center shrink-0">
-                        <Icon name="material-symbols:warning-rounded" class="text-sm" />
+                        <Icon name="tabler:alert-triangle" class="text-sm" />
                     </span>
                     <span v-else
                         class="w-5 h-5 rounded-full bg-pigments-brand/20 text-pigments-brand flex items-center justify-center shrink-0">
-                        <Icon name="material-symbols:check-rounded" class="text-sm" />
+                        <Icon name="tabler:check" class="text-sm" />
                     </span>
                     <span>{{ toast.message }}</span>
                 </div>

@@ -27,11 +27,11 @@ const {
             </span>
 
             <div class="flex items-center gap-2">
-                <PigmentsUiBaseButton v-if="hasImage" size="sm" icon="material-symbols:close-rounded" @click="clearCanvas">
+                <PigmentsUiBaseButton v-if="hasImage" size="sm" icon="tabler:x" @click="clearCanvas">
                     <span>{{ $t('pigments.canvas.clear') }}</span>
                 </PigmentsUiBaseButton>
 
-                <PigmentsUiBaseButton as="label" size="sm" icon="material-symbols:add-photo-alternate-rounded">
+                <PigmentsUiBaseButton as="label" size="sm" icon="tabler:photo-plus">
                     <span>{{ $t('pigments.canvas.loadImage') }}</span>
                     <input ref="fileInputRef" type="file" accept="image/*" class="hidden" @change="onFileChange" />
                 </PigmentsUiBaseButton>
@@ -49,7 +49,7 @@ const {
                     class="w-full max-w-md p-8 sm:p-10 border-2 border-dashed border-app-border rounded-xl bg-app-card/80 flex flex-col items-center gap-4">
                     <div
                         class="w-14 h-14 rounded-full bg-app-bg border border-app-border flex items-center justify-center text-pigments-brand">
-                        <Icon name="material-symbols:image-rounded" class="text-3xl" />
+                        <Icon name="tabler:photo" class="text-3xl" />
                     </div>
                     <div>
                         <h2 class="text-base sm:text-lg font-bold text-app-text mb-1.5">

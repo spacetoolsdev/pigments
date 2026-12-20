@@ -53,7 +53,7 @@ const onGroupDragStart = (event: DragEvent) => {
             class="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-3 p-3 sm:p-5">
             <div v-if="group.colors.length === 0"
                 class="col-span-full w-full flex flex-col items-center justify-center py-8 text-app-text-secondary/60 border-2 border-dashed border-app-border rounded-xl pointer-events-none select-none">
-                <Icon name="material-symbols:format-color-fill-rounded" class="text-3xl mb-2" />
+                <Icon name="tabler:color-swatch" class="text-3xl mb-2" />
                 <span class="text-xs font-semibold">
                     {{ $t('pigments.groups.emptyGroup') }}
                 </span>

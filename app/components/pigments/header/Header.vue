@@ -62,7 +62,7 @@ const handleToggleWorkspace = () => {
                 </div>
 
                 <PigmentsUiBaseButton size="icon" class="lg:hidden"
-                    :icon="isMobileDrawerOpen ? 'material-symbols:close-rounded' : 'material-symbols:menu-rounded'"
+                    :icon="isMobileDrawerOpen ? 'tabler:x' : 'tabler:menu-2'"
                     :aria-label="$t('pigments.aria.openMenu')" @click="isMobileDrawerOpen = !isMobileDrawerOpen" />
             </div>
         </div>

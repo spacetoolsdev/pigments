@@ -69,7 +69,7 @@ useClickOutside(headerRef, () => {
             <button type="button" @mousedown="emit('setCanDrag', true)" @mouseup="emit('setCanDrag', false)"
                 :title="$t('pigments.tooltips.dragReorder')"
                 class="text-app-text-secondary hover:text-app-text cursor-grab active:cursor-grabbing flex items-center">
-                <Icon name="material-symbols:drag-indicator-rounded" class="text-xl" />
+                <Icon name="tabler:grip-vertical" class="text-xl" />
             </button>
 
             <button type="button" @click="setActiveGroup(group.id)" :title="$t('pigments.tooltips.setActiveGroup')"
@@ -78,7 +78,7 @@ useClickOutside(headerRef, () => {
                     isActive ? 'text-pigments-brand' : 'text-app-text-secondary hover:text-app-text'
                 ]">
                 <Icon
-                    :name="isActive ? 'material-symbols:check-box-rounded' : 'material-symbols:check-box-outline-blank-rounded'"
+                    :name="isActive ? 'tabler:square-check-filled' : 'tabler:square'"
                     class="text-xl" />
             </button>
 
@@ -101,7 +101,7 @@ useClickOutside(headerRef, () => {
 
         <div class="flex items-center gap-1.5 shrink-0">
             <div class="relative">
-                <PigmentsUiBaseButton size="icon-sm" icon="material-symbols:search-rounded"
+                <PigmentsUiBaseButton size="icon-sm" icon="tabler:search"
                     :active="Boolean(activeSearchTerm)" :title="$t('pigments.tooltips.searchNote')"
                     @click.stop="togglePopover('search')" />
 
@@ -120,7 +120,7 @@ useClickOutside(headerRef, () => {
             </div>
 
             <div class="relative">
-                <PigmentsUiBaseButton size="icon-sm" icon="material-symbols:filter-alt-rounded"
+                <PigmentsUiBaseButton size="icon-sm" icon="tabler:filter"
                     :active="Boolean(activeFilterIcon)" :title="$t('pigments.tooltips.filterTags')"
                     @click.stop="togglePopover('filter')" />
 
@@ -148,11 +148,11 @@ useClickOutside(headerRef, () => {
             </div>
 
             <PigmentsUiBaseButton size="icon-sm"
-                :icon="isMinimized ? 'material-symbols:keyboard-arrow-down-rounded' : 'material-symbols:keyboard-arrow-up-rounded'"
+                :icon="isMinimized ? 'tabler:chevron-down' : 'tabler:chevron-up'"
                 icon-class="text-xl" :title="$t('pigments.tooltips.minimizeGroup')"
                 @click="toggleGroupMinimize(group.id)" />
 
-            <PigmentsUiBaseButton size="icon-sm" icon="material-symbols:delete-rounded"
+            <PigmentsUiBaseButton size="icon-sm" icon="tabler:trash"
                 :title="$t('pigments.tooltips.deleteGroup')" @click="deleteGroup(group.id)" />
         </div>
     </div>

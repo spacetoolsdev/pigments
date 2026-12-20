@@ -62,11 +62,11 @@ const onUpdateAlpha = (a: number) => {
         <PigmentsPickerColorInput />
 
         <div class="flex w-full gap-2 pt-1">
-            <PigmentsUiBaseButton class="flex-1" icon="material-symbols:add-rounded" @click="addColorToActiveGroup()">
+            <PigmentsUiBaseButton class="flex-1" icon="tabler:plus" @click="addColorToActiveGroup()">
                 <span>{{ $t('pigments.picker.addColor') }}</span>
             </PigmentsUiBaseButton>
 
-            <PigmentsUiBaseButton class="flex-1" icon="material-symbols:invert-colors-rounded"
+            <PigmentsUiBaseButton class="flex-1" icon="tabler:contrast-filled"
                 @click="invertCurrentColor">
                 <span>{{ $t('pigments.picker.invertColor') }}</span>
             </PigmentsUiBaseButton>

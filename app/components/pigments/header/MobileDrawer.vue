@@ -17,11 +17,11 @@ const { isWorkspaceHidden } = usePigmentsUi()
                 {{ $t('pigments.menu.export') }}
             </span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <PigmentsUiBaseButton block icon="material-symbols:sim-card-download-rounded"
+                <PigmentsUiBaseButton block icon="tabler:file-download"
                     @click="emit('exportJson')">
                     <span>{{ $t('pigments.menu.exportJson') }}</span>
                 </PigmentsUiBaseButton>
-                <PigmentsUiBaseButton block icon="material-symbols:upload-file-rounded" @click="emit('importJson')">
+                <PigmentsUiBaseButton block icon="tabler:file-upload" @click="emit('importJson')">
                     <span>{{ $t('pigments.menu.importJson') }}</span>
                 </PigmentsUiBaseButton>
             </div>
@@ -40,7 +40,7 @@ const { isWorkspaceHidden } = usePigmentsUi()
         </div>
 
         <PigmentsUiBaseButton block
-            :icon="isWorkspaceHidden ? 'material-symbols:visibility-rounded' : 'material-symbols:visibility-off-rounded'"
+            :icon="isWorkspaceHidden ? 'tabler:eye' : 'tabler:eye-off'"
             :active="isWorkspaceHidden" @click="emit('toggleWorkspace')">
             <span>{{ $t(isWorkspaceHidden ? 'pigments.menu.showPanel' : 'pigments.menu.hidePanel') }}</span>
         </PigmentsUiBaseButton>

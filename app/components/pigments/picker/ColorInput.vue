@@ -67,7 +67,7 @@ onMounted(() => {
                 <template v-if="supportsEyeDropper" #left>
                     <button type="button" @click="openScreenEyeDropper" :title="$t('pigments.picker.eyedropperTooltip')"
                         class="w-7 h-7 rounded-sm flex items-center justify-center text-app-text-secondary hover:text-app-text hover:bg-app-card transition-colors cursor-pointer">
-                        <Icon name="material-symbols:colorize-rounded" class="text-base" />
+                        <Icon name="tabler:color-picker" class="text-base" />
                     </button>
                 </template>
 
@@ -75,7 +75,7 @@ onMounted(() => {
                     <button type="button" @click="handleCopyCurrent" :title="$t('pigments.picker.copyTooltip')"
                         class="w-7 h-7 rounded-sm flex items-center justify-center text-app-text-secondary hover:text-app-text hover:bg-app-card transition-colors cursor-pointer">
                         <Icon
-                            :name="copied ? 'material-symbols:check-rounded' : 'material-symbols:content-copy-rounded'"
+                            :name="copied ? 'tabler:check' : 'tabler:copy'"
                             :class="['text-base', copied ? 'text-app-text' : '']" />
                     </button>
                 </template>

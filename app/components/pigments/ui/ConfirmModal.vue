@@ -14,7 +14,7 @@ const { confirmDialog, resolveConfirm } = usePigmentsUi()
             <PigmentsUiBaseButton @click="resolveConfirm(false)">
                 {{ confirmDialog.cancelText }}
             </PigmentsUiBaseButton>
-            <PigmentsUiBaseButton icon="material-symbols:delete-rounded" @click="resolveConfirm(true)">
+            <PigmentsUiBaseButton icon="tabler:trash" @click="resolveConfirm(true)">
                 <span>{{ confirmDialog.confirmText }}</span>
             </PigmentsUiBaseButton>
         </div>

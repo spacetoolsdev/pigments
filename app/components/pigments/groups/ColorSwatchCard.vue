@@ -74,7 +74,7 @@ useClickOutside(cardRef, () => {
             class="h-20 w-full relative cursor-pointer rounded-t-lg overflow-hidden bg-pigments-checkerboard">
             <div class="w-full h-full flex items-center justify-center"
                 :style="{ backgroundColor: color.hex, color: contrastColor }">
-                <Icon :name="copied ? 'material-symbols:check-rounded' : 'material-symbols:content-copy-rounded'"
+                <Icon :name="copied ? 'tabler:check' : 'tabler:copy'"
                     :class="[
                         'text-2xl transition-opacity duration-200',
                         copied ? 'opacity-100 scale-110' : 'opacity-0 group-hover/card:opacity-100'
@@ -99,17 +99,17 @@ useClickOutside(cardRef, () => {
                 <button type="button" @click="removeColorFromGroup(groupId, color.hex)"
                     :title="$t('pigments.tooltips.deleteColor')"
                     class="text-app-text-secondary hover:text-red-400 transition-colors cursor-pointer shrink-0">
-                    <Icon name="material-symbols:close-rounded" class="text-base" />
+                    <Icon name="tabler:x" class="text-base" />
                 </button>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-1.5 mt-0.5">
-                <PigmentsUiBaseButton size="sm" block class="sm:flex-1 px-1.5" icon="material-symbols:label-rounded"
+                <PigmentsUiBaseButton size="sm" block class="sm:flex-1 px-1.5" icon="tabler:label"
                     :active="activePopover === 'tag'" @click.stop="togglePopover('tag')">
                     <span>{{ $t('pigments.card.tags') }}</span>
                 </PigmentsUiBaseButton>
 
-                <PigmentsUiBaseButton size="sm" block class="sm:flex-1 px-1.5" icon="material-symbols:edit-rounded"
+                <PigmentsUiBaseButton size="sm" block class="sm:flex-1 px-1.5" icon="tabler:pencil"
                     :active="activePopover === 'note'" @click.stop="togglePopover('note')">
                     <span>{{ $t('pigments.card.note') }}</span>
                 </PigmentsUiBaseButton>
@@ -117,7 +117,7 @@ useClickOutside(cardRef, () => {
 
             <div v-if="color.note" :title="color.note"
                 class="text-[12px] bg-app-bg px-2 py-1 rounded border border-app-border truncate text-app-text-secondary flex items-center gap-1">
-                <Icon name="material-symbols:comment-rounded" class="text-xs text-pigments-brand shrink-0" />
+                <Icon name="tabler:message" class="text-xs text-pigments-brand shrink-0" />
                 <span class="truncate">{{ color.note }}</span>
             </div>
 
