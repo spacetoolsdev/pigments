@@ -22,7 +22,7 @@ const {
     <div class="flex-1 w-full flex flex-col min-w-0 bg-app-card border border-app-border rounded-xl overflow-hidden">
         <div
             class="w-full h-12 bg-app-card border-b border-app-border flex justify-between items-center px-4 sm:px-5 text-app-text-secondary font-semibold text-xs">
-            <span class="tracking-wider font-mono">
+            <span class="tracking-wider">
                 {{ $t('pigments.canvas.zoom') }}: {{ zoomPercentage }}
             </span>
 
@@ -58,7 +58,7 @@ const {
                         <p class="text-xs sm:text-sm text-app-text-secondary leading-relaxed">
                             {{ $t('pigments.canvas.placeholderText1') }}
                             <kbd
-                                class="bg-app-bg border border-app-border px-1.5 py-0.5 rounded text-xs font-mono text-app-text mx-1">Ctrl+V</kbd>
+                                class="bg-app-bg border border-app-border px-1.5 py-0.5 rounded text-xs text-app-text mx-1">Ctrl+V</kbd>
                             {{ $t('pigments.canvas.placeholderText2') }}
                         </p>
                     </div>

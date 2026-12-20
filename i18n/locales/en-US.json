@@ -62,11 +62,11 @@
             "deleteColor": "Delete color"
         },
         "aria": {
-            "openMenu": "Open tool menu",
             "selectLanguage": "Select language",
             "toggleTheme": "Toggle theme",
             "backHome": "Back to Space Tools",
             "githubRepo": "Pigments GitHub repository",
+            "openMenu": "Open tool menu",
             "closeInstructions": "Close instructions",
             "hueSlider": "Hue",
             "opacitySlider": "Opacity",

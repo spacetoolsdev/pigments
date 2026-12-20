@@ -91,7 +91,7 @@ useClickOutside(cardRef, () => {
                         {{ displayFormatLabel }}
                     </span>
                     <span
-                        class="w-full text-xs font-mono font-bold text-app-text group-hover/format:text-pigments-brand transition-colors truncate">
+                        class="w-full text-xs font-bold text-app-text group-hover/format:text-pigments-brand transition-colors truncate">
                         {{ displayFormatValue }}
                     </span>
                 </button>

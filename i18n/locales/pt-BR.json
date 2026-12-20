@@ -62,11 +62,11 @@
             "deleteColor": "Excluir cor"
         },
         "aria": {
-            "openMenu": "Abrir menu da ferramenta",
             "selectLanguage": "Selecionar idioma",
             "toggleTheme": "Alternar tema",
             "backHome": "Voltar para a Space Tools",
             "githubRepo": "Repositório do Pigments no GitHub",
+            "openMenu": "Abrir menu da ferramenta",
             "closeInstructions": "Fechar instruções",
             "hueSlider": "Matiz",
             "opacitySlider": "Opacidade",

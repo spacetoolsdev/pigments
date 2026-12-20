@@ -62,7 +62,7 @@ onMounted(() => {
             </div>
 
             <PigmentsUiBaseInput v-model="manualInput" wrapper-class="flex-1"
-                class="px-9 font-mono font-semibold text-center uppercase" @focus="isInputFocused = true"
+                class="px-9 font-bold text-center uppercase" @focus="isInputFocused = true"
                 @blur="commitManualColor" @keydown.enter="commitManualColor">
                 <template v-if="supportsEyeDropper" #left>
                     <button type="button" @click="openScreenEyeDropper" :title="$t('pigments.picker.eyedropperTooltip')"

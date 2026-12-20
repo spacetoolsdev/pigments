@@ -3,6 +3,6 @@ const localePath = useLocalePath()
 </script>
 
 <template>
-    <PigmentsUiBaseButton :to="localePath('/')" size="icon" icon="my-icon:spacetools-icon-sharp"
+    <PigmentsUiBaseButton :to="localePath('/')" size="icon" icon="my-icon:spacetools-icon"
         :aria-label="$t('pigments.aria.backHome')" />
 </template>

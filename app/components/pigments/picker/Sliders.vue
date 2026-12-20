@@ -114,7 +114,7 @@ onUnmounted(() => window.removeEventListener('mouseup', onWindowMouseUp))
             </div>
             <input v-model="densityInput" type="text" @focus="($event.target as HTMLInputElement).select()"
                 @blur="commitManualDensity" @keydown.enter="($event.target as HTMLInputElement).blur()"
-                class="w-10 text-right text-[11px] font-mono font-semibold text-app-text-secondary bg-transparent focus:text-pigments-brand focus:outline-none" />
+                class="w-10 text-right text-[11px] font-semibold text-app-text-secondary bg-transparent focus:text-pigments-brand focus:outline-none" />
         </div>
     </div>
 </template>
