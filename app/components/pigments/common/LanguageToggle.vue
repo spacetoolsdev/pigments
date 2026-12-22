@@ -32,7 +32,7 @@ const handlePointerLeave = (event: PointerEvent) => {
 <template>
     <div ref="dropdownRef" :class="['relative text-left', mobile ? 'block w-full' : 'inline-block']"
         @pointerenter="handlePointerEnter" @pointerleave="handlePointerLeave">
-        <PigmentsUiBaseButton :block="mobile" icon="tabler:world"
+        <PigmentsUiBaseButton :block="mobile" icon="tabler:language"
             right-icon="tabler:chevron-down" :right-icon-class="[
                 'text-base transition-transform duration-200',
                 mobile ? 'ml-auto' : '',
